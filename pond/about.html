@@ -13,11 +13,12 @@
 <canvas id="pond" aria-hidden="true"></canvas>
 <header></header>
 <main class="wrap">
-  <div class="head">
+  <div class="head about-head">
     <h1>About me</h1>
     <p>An MCA student and AI intern from Mangaluru who likes building things that are both intelligent and practical.</p>
   </div>
   <section class="about">
+    <div class="left">
     <div class="tile bio" style="--n:0">
       <p>I'm studying for my Master of Computer Applications at St Aloysius (Deemed to be University) – AIMIT Centre in Mangaluru, after a BCA from Canara College, where I graduated with a CGPA of 8.89.</p>
       <p>I enjoy the whole journey of a project: cleaning data and training machine learning models in Python, then turning them into real apps with React, Node.js and Flask that people can use. My phishing detector, for example, catches 98.9% of phishing emails and explains each verdict.</p>
@@ -25,13 +26,17 @@
       <p>Outside the code I love hackathons and ideathons, and helping run college events as a coordinator and Master of Ceremonies.</p>
       <div class="row" style="margin-top:24px"><a class="btn solid" href="projects.html">See my projects</a><a class="btn" href="contact.html">Get in touch</a></div>
     </div>
-    <div class="facts">
-      <div class="tile portrait" style="--n:1;min-height:360px">
-        <img src="photo.webp" width="760" height="1118" alt="Portrait of Aishwarya Baliga B">
+      <div class="facts">
+        <div class="tile" style="--n:2"><b>AI Intern</b><span>KVP Business Solutions, Dec 2026 – Apr 2027</span></div>
+        <div class="tile" style="--n:3"><b>8.89 CGPA</b><span>BCA, Canara College</span></div>
       </div>
-      <div class="tile" style="--n:2"><b>AI Intern</b><span>KVP Business Solutions, Dec 2026 – Apr 2027</span></div>
-      <div class="tile" style="--n:3"><b>8.89 CGPA</b><span>BCA, Canara College</span></div>
     </div>
+    <figure class="stand" id="stand">
+      <div class="glow" aria-hidden="true"></div>
+      <span class="rip" aria-hidden="true"></span><span class="rip" aria-hidden="true"></span><span class="rip" aria-hidden="true"></span>
+      <div class="tilt"><div class="float"><img src="photo.webp" width="760" height="1118" alt="Portrait of Aishwarya Baliga B"></div></div>
+      <figcaption class="nametag">Aishwarya Baliga B<span>AI Intern · Mangaluru</span></figcaption>
+    </figure>
   </section>
   <section id="toolkit">
     <div class="sec-title"><h2>Toolkit</h2></div>
@@ -45,6 +50,14 @@
 <script src="pond.js"></script>
 <script>
 {
+  const st = document.getElementById("stand");
+  if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    st.addEventListener("pointermove", e => {
+      const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      st.style.setProperty("--ry", x * 10 + "deg"); st.style.setProperty("--rx", -y * 6 + "deg");
+    });
+    st.addEventListener("pointerleave", () => { st.style.setProperty("--ry", "0deg"); st.style.setProperty("--rx", "0deg"); });
+  }
   document.getElementById("skills").innerHTML = window.SITE.skills.map((g, i) => `<div class="tile" style="--n:${i + 3}"><h3>${esc(g.group)}</h3>${tags(g.items)}</div>`).join("");
 }
 </script>

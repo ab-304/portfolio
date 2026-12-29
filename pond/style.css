@@ -214,7 +214,36 @@ body.home header{position:fixed;left:0;right:0;background:linear-gradient(rgba(6
   .under{animation-delay:.5s}.hint{animation-delay:1.2s}
 }
 .under::before{content:"";position:absolute;left:50%;top:-10px;width:min(720px,100%);height:150px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(4,30,50,.5),transparent);z-index:-1}
-/* portrait stands straight on the water: no card behind it */
-.tile.portrait{background:none;border:0;box-shadow:none;overflow:visible}
-.tile.portrait::before{display:none}
-.portrait img{height:100%}
+/* About: a large portrait standing in the pond */
+.about{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}
+.left{display:grid;gap:16px;align-content:start}
+.facts{grid-template-columns:1fr 1fr}
+.stand{position:relative;margin:-230px 0 0;min-height:clamp(540px,52vw,740px);perspective:1100px}
+.about-head p{max-width:40ch}
+.stand .tilt,.stand .float{position:absolute;inset:0}
+.stand .tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.stand img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
+.stand .glow{position:absolute;left:50%;top:6%;width:120%;height:80%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(160,230,245,.42),rgba(120,200,225,.12) 55%,transparent)}
+.stand .rip{position:absolute;left:50%;bottom:2%;width:78%;aspect-ratio:4/1;margin-left:-39%;border:2px solid rgba(255,255,255,.55);border-radius:50%;opacity:0}
+.nametag{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);padding:10px 20px;border-radius:99px;background:rgba(6,34,54,.72);border:1px solid rgba(255,255,255,.28);font:600 22px/1.1 "Cormorant Garamond",Georgia,serif;text-align:center;white-space:nowrap;box-shadow:0 12px 30px rgba(2,20,34,.4)}
+.nametag span{display:block;font:500 12.5px/1.5 Figtree,sans-serif;color:var(--mute);letter-spacing:.02em}
+@media(max-width:900px){
+  .about{grid-template-columns:minmax(0,1fr)}
+  .stand{order:-1;margin:0;min-height:min(540px,125vw)}
+  .stand .glow{width:100%}
+}
+@media(max-width:520px){.facts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){
+  .stand img{animation:emerge 1.6s .15s cubic-bezier(.2,.8,.2,1) both}
+  .stand .float{animation:bob 6s 1.8s ease-in-out infinite alternate}
+  .stand .glow{animation:breathe 5s ease-in-out infinite alternate}
+  .stand .rip{animation:ring 4.8s cubic-bezier(.2,.6,.3,1) infinite}
+  .stand .rip:nth-of-type(2){animation-delay:1.6s}
+  .stand .rip:nth-of-type(3){animation-delay:3.2s}
+  .nametag{animation:tag .9s 1.3s cubic-bezier(.2,.8,.2,1) both}
+}
+@keyframes emerge{from{clip-path:inset(100% 0 0 0);transform:translateX(-50%) translateY(60px)}to{clip-path:inset(0 0 0 0);transform:translateX(-50%)}}
+@keyframes bob{to{transform:translateY(-10px)}}
+@keyframes breathe{from{opacity:.65}to{opacity:1}}
+@keyframes ring{0%{opacity:0;transform:scale(.25)}15%{opacity:.8}100%{opacity:0;transform:scale(1.15)}}
+@keyframes tag{from{opacity:0;transform:translate(-50%,16px)}}
