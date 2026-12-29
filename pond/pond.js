@@ -12,24 +12,53 @@
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a);
     let W = 0, H = 0, S = 1, DPR = 1, t = 0, last = 0, raf = 0;
-    let amb = 0, ambTo = 0, causN = 0, floor, cloud, shade, shadeA, causPat, caus, causG, nameC = null, nameY = 0, ov = null, og = null;
+    let amb = 0, ambTo = 0, causN = 0, floor, cloud, shade, shadeA, causPat, caus, causG, nameC = null, nameY = 0, ov = null, og = null, run = null;
     const fish = [], pads = [], petals = [], ripples = [], food = [];
     const ptr = { x: -9999, y: -9999 };
 
     // ---- static layers, rebuilt on resize ----
     const layer = () => { const c = document.createElement("canvas"); c.width = W * DPR; c.height = H * DPR; const g = c.getContext("2d"); g.scale(DPR, DPR); return [c, g]; };
 
+    // the pond floor: silt, algae and a bed of rounded stones, seen through green-blue water
     const makeFloor = () => {
       const [c, g] = layer();
-      const grd = g.createLinearGradient(0, 0, W * .4, H);
-      grd.addColorStop(0, "#4fa9c4"); grd.addColorStop(.45, "#1f7096"); grd.addColorStop(1, "#0c3f63");
+      const grd = g.createLinearGradient(0, 0, W, H);
+      grd.addColorStop(0, "#4a7f78"); grd.addColorStop(.5, "#2b5e5e"); grd.addColorStop(1, "#173f47");
       g.fillStyle = grd; g.fillRect(0, 0, W, H);
-      // pebbles and soft shapes on the pond floor
-      for (let i = 0; i < 70; i++) {
-        const x = rnd(0, W), y = rnd(0, H), r = rnd(10, 46) * S;
-        g.fillStyle = `rgba(${Math.random() < .5 ? "8,40,64" : "180,225,235"},${rnd(.04, .1)})`;
-        g.beginPath(); g.ellipse(x, y, r, r * rnd(.55, .85), rnd(0, TAU), 0, TAU); g.fill();
+      // soft mottling, from blown-up noise
+      for (const [k, al] of [[30, .4], [10, .22]]) {
+        const nw = Math.ceil(W / k) + 1, nh = Math.ceil(H / k) + 1, n = document.createElement("canvas"); n.width = nw; n.height = nh;
+        const ng = n.getContext("2d"), im = ng.createImageData(nw, nh), d = im.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const v = Math.random(), alga = Math.random() < .55;
+          d[i] = alga ? 30 + 30 * v : 80 + 60 * v; d[i + 1] = alga ? 70 + 60 * v : 70 + 50 * v; d[i + 2] = alga ? 30 + 20 * v : 50 + 40 * v; d[i + 3] = 90 + 165 * v;
+        }
+        ng.putImageData(im, 0, 0);
+        g.globalAlpha = al; g.drawImage(n, 0, 0, W + k, H + k); g.globalAlpha = 1;
       }
+      // a gravel bed: lots of small stones, gathered in drifts, with a few bigger rocks
+      const cols = [[150, 142, 124], [124, 117, 104], [168, 158, 138], [100, 96, 88], [142, 122, 98], [112, 120, 108], [178, 166, 146], [86, 84, 76]];
+      const drifts = Array.from({ length: 9 }, () => [rnd(0, W), rnd(0, H), rnd(.18, .4) * Math.max(W, H)]);
+      const dens = (x, y) => drifts.reduce((m, [dx, dy, r]) => Math.max(m, 1 - Math.hypot(x - dx, y - dy) / r), 0);
+      const stone = (x, y, r, e, rot, lift) => {
+        const [cr, cg, cb] = cols[Math.floor(Math.random() * cols.length)], v = rnd(.8, 1.08);
+        g.fillStyle = "rgba(8,24,24,.32)"; g.beginPath(); g.ellipse(x + r * .18, y + r * .24, r * 1.04, r * e * 1.04, rot, 0, TAU); g.fill();
+        const sg = g.createRadialGradient(x - r * .3, y - r * .35, r * .1, x, y, r * 1.05);
+        sg.addColorStop(0, `rgb(${cr * v * lift | 0},${cg * v * lift | 0},${cb * v * lift | 0})`);
+        sg.addColorStop(1, `rgb(${cr * v * .66 | 0},${cg * v * .66 | 0},${cb * v * .66 | 0})`);
+        g.fillStyle = sg; g.beginPath(); g.ellipse(x, y, r, r * e, rot, 0, TAU); g.fill();
+      };
+      for (let i = 0, n = Math.round(W * H / 260); i < n; i++) {
+        const x = rnd(-10, W + 10), y = rnd(-10, H + 10);
+        if (Math.random() > .12 + dens(x, y) * 1.1) continue;
+        stone(x, y, rnd(1.8, 6.5) * S, rnd(.55, .95), rnd(0, TAU), 1.12);
+      }
+      for (let i = 0, n = Math.round(W * H / 60000); i < n; i++) stone(rnd(0, W), rnd(0, H), rnd(14, 34) * S, rnd(.5, .85), rnd(0, TAU), 1.18);
+      // water over everything: tint, then deeper and darker toward the middle
+      g.fillStyle = "rgba(20,78,86,.58)"; g.fillRect(0, 0, W, H);
+      const dg = g.createRadialGradient(W * .52, H * .52, 0, W * .52, H * .52, Math.max(W, H) * .65);
+      dg.addColorStop(0, "rgba(6,30,40,.45)"); dg.addColorStop(1, "rgba(6,30,40,0)");
+      g.fillStyle = dg; g.fillRect(0, 0, W, H);
       return c;
     };
     const makeClouds = () => {
@@ -82,18 +111,45 @@
     };
 
     // ---- koi ----
-    const PAL = [
-      ["#fbf6ec", ["#ff6b1f", "#e8361c"]], ["#ff8a2b", ["#fff4e2", "#d9401b"]], ["#fbf6ec", ["#1d1d22", "#ff7a26"]],
-      ["#ffb13d", ["#ffe2a6", "#ff8a2b"]], ["#f2efe8", ["#e8361c", "#e8361c"]], ["#ff6b1f", ["#1d1d22", "#fff4e2"]]
+    const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(",");
+    const VARIETIES = [
+      { base: "#f3efe6", fin: "#f6f2ea", patches: [["#d5361f", 2, .95]] },                       // kohaku
+      { base: "#f1ede3", fin: "#f4f0e8", patches: [["#d23a22", 2, .9], ["#141416", 3, .42]] },     // sanke
+      { base: "#1b1b1e", fin: "#2a2a2e", patches: [["#cd3a1e", 3, .85], ["#ebe7dd", 2, .6]] },    // showa
+      { base: "#e7a43a", fin: "#f0bb5a", metal: true, patches: [] },                                // yamabuki ogon
+      { base: "#d3d6d9", fin: "#e4e6e8", metal: true, patches: [["#e3a23d", 2, .7]] },             // platinum with gold
+      { base: "#8c5c34", fin: "#9c6b42", scales: .11, patches: [] },                                 // chagoi
+      { base: "#6d8399", fin: "#d97a40", scales: .12, patches: [["#d8662c", 4, .62, "side"]] },     // asagi
+      { base: "#f2eee5", fin: "#f5f1ea", patches: [["#d42a1e", 1, .55, "head"]] },                  // tancho
+      { base: "#f37a22", fin: "#f8a35a", patches: [["#f6efe2", 2, .7]] },                           // orange and white
     ];
+    let scalePat = null;
+    const makeScales = () => {
+      const c = document.createElement("canvas"), n = 9; c.width = c.height = n;
+      const g = c.getContext("2d"); g.strokeStyle = "rgba(0,0,0,.9)"; g.lineWidth = 1;
+      g.beginPath(); g.arc(n / 2, 0, n / 2, 0, Math.PI); g.stroke(); g.beginPath(); g.arc(0, n / 2, n / 2, -Math.PI / 2, Math.PI / 2); g.stroke(); g.beginPath(); g.arc(n, n / 2, n / 2, Math.PI / 2, Math.PI * 1.5); g.stroke();
+      return ctx.createPattern(c, "repeat");
+    };
+    const smoothTo = (g, pts) => {
+      for (let i = 1; i < pts.length - 1; i++) g.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2);
+      const l = pts[pts.length - 1]; g.lineTo(l[0], l[1]);
+    };
     class Koi {
       constructor() {
-        this.len = rnd(70, 115) * S * (opt.ambient ? .9 : 1); this.n = 12; this.seg = this.len / this.n;
+        this.len = rnd(84, 134) * S; this.n = 12; this.seg = this.len / this.n;
         this.x = rnd(W * .1, W * .9); this.y = rnd(H * .1, H * .9); this.a = rnd(0, TAU);
-        this.v = this.base = rnd(.55, 1); this.turn = 0; this.wob = rnd(0, TAU);
-        [this.col, this.spot] = PAL[Math.floor(Math.random() * PAL.length)];
-        this.spots = Array.from({ length: 4 }, () => ({ i: Math.floor(rnd(1, 9)), s: rnd(-.6, .6), r: rnd(.5, .95), c: this.spot[Math.random() < .6 ? 0 : 1] }));
+        this.v = this.base = rnd(.55, 1); this.turn = 0; this.wob = rnd(0, TAU); this.depth = Math.random() < .3 ? rnd(.35, .7) : rnd(0, .2);
+        this.kind = VARIETIES[Math.floor(Math.random() * VARIETIES.length)];
+        this.patches = [];
+        for (const [c, count, size, where] of this.kind.patches) for (let k = 0; k < count; k++) {
+          const head = where === "head";
+          const dark = c === "#141416";
+          this.patches.push({ c: rgb(c), i: head ? 1 : Math.floor(rnd(1.5, 8.5)), s: head ? 0 : where === "side" ? (k % 2 ? .85 : -.85) : rnd(-.45, .45), r: size * (head ? .95 : rnd(.9, 1.3)) * (dark ? .8 : 1.25), st: head ? 1.05 : rnd(1.5, 2.3), rot: rnd(-.35, .35),
+            lobes: Array.from({ length: 3 }, () => [rnd(-.6, .6), rnd(-.45, .45), rnd(.45, .75)]) });
+        }
+        this.finC = rgb(this.kind.fin);
         this.p = Array.from({ length: this.n }, (_, i) => ({ x: this.x - Math.cos(this.a) * this.seg * i, y: this.y - Math.sin(this.a) * this.seg * i }));
+        this.sp = this.p.map(() => ({ x: 0, y: 0, a: 0, w: 0 }));
       }
       update(dt) {
         this.turn += rnd(-.05, .05); this.turn *= .97;
@@ -113,10 +169,9 @@
         const turnRate = pd < scare ? .14 : .05;
         this.a += Math.max(-turnRate, Math.min(turnRate, da)) * dt;
         this.v += (speed - this.v) * .03 * dt;
-        this.wob += dt * (.12 + this.v * .1);
-        const side = Math.sin(this.wob) * .6;
-        this.x += (Math.cos(this.a) * this.v - Math.sin(this.a) * side * .3) * dt * S;
-        this.y += (Math.sin(this.a) * this.v + Math.cos(this.a) * side * .3) * dt * S;
+        this.wob += dt * (.1 + this.v * .09);
+        this.x += Math.cos(this.a) * this.v * dt * S;
+        this.y += Math.sin(this.a) * this.v * dt * S;
         this.follow();
       }
       follow() {
@@ -127,59 +182,104 @@
         }
       }
       place(x, y, a, len) {
-        this.len = len; this.seg = len / this.n; this.x = x; this.y = y; this.a = a;
+        this.len = len; this.seg = len / this.n; this.x = x; this.y = y; this.a = a; this.depth = 0;
         this.p.forEach((p, i) => { p.x = x - Math.cos(a) * this.seg * i; p.y = y - Math.sin(a) * this.seg * i; });
       }
-      outline(g) {
-        const P = this.p, n = this.n, L = [], R = [];
+      // the body as it swims: a travelling wave, bigger toward the tail; w is the half-width
+      spine() {
+        const P = this.p, n = this.n, sp = this.sp, L = this.len;
         for (let i = 0; i < n; i++) {
           const a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)], an = Math.atan2(a.y - b.y, a.x - b.x);
-          const u = i / (n - 1), w = this.len * .12 * (u < .25 ? .6 + 1.6 * u : 1 - (u - .25) / .75 * .82);
-          L.push([P[i].x + Math.cos(an + Math.PI / 2) * w, P[i].y + Math.sin(an + Math.PI / 2) * w]);
-          R.push([P[i].x + Math.cos(an - Math.PI / 2) * w, P[i].y + Math.sin(an - Math.PI / 2) * w]);
+          const u = i / (n - 1), sway = Math.sin(this.wob - i * .55) * L * .035 * u * u;
+          sp[i].x = P[i].x - Math.sin(an) * sway; sp[i].y = P[i].y + Math.cos(an) * sway; sp[i].a = an;
+          sp[i].w = L * .165 * (u < .32 ? .66 + .34 * Math.sin(u / .32 * Math.PI / 2) : .13 + .87 * Math.cos((u - .32) / .68 * Math.PI / 2) ** 1.15);
         }
-        const hx = P[0].x + Math.cos(this.a) * this.len * .07, hy = P[0].y + Math.sin(this.a) * this.len * .07;
-        g.beginPath(); g.moveTo(L[0][0], L[0][1]); g.quadraticCurveTo(hx, hy, R[0][0], R[0][1]);
-        for (let i = 1; i < n; i++) g.lineTo(R[i][0], R[i][1]);
-        for (let i = n - 1; i >= 1; i--) g.lineTo(L[i][0], L[i][1]);
+        return sp;
+      }
+      outline(g) {
+        const sp = this.sp, n = this.n, L = [], R = [];
+        for (const s of sp) { const c = Math.cos(s.a + Math.PI / 2) * s.w, si = Math.sin(s.a + Math.PI / 2) * s.w; L.push([s.x + c, s.y + si]); R.push([s.x - c, s.y - si]); }
+        const h = sp[0], f = this.len * .07, cx = Math.cos(h.a), sx = Math.sin(h.a);
+        g.beginPath(); g.moveTo(L[1][0], L[1][1]);
+        g.quadraticCurveTo(L[0][0] + cx * f * .6, L[0][1] + sx * f * .6, h.x + cx * f, h.y + sx * f);
+        g.quadraticCurveTo(R[0][0] + cx * f * .6, R[0][1] + sx * f * .6, R[1][0], R[1][1]);
+        smoothTo(g, R.slice(1));
+        g.lineTo(L[n - 1][0], L[n - 1][1]);
+        smoothTo(g, L.slice(1).reverse());
         g.closePath();
       }
-      tail(g) {
-        const P = this.p, e = P[this.n - 1], f = P[this.n - 3], an = Math.atan2(e.y - f.y, e.x - f.x), fl = Math.sin(this.wob * 1.6) * .35;
-        const l = this.len * .26;
+      tailFin(g, rays) {
+        const e = this.sp[this.n - 1], back = e.a + Math.PI, fl = Math.sin(this.wob - this.n * .55) * .5, l = this.len * .36, d = back + fl, cu = Math.sin(this.wob - this.n * .55 - 1) * .22;
+        const at = (an, k) => [e.x + Math.cos(an) * l * k, e.y + Math.sin(an) * l * k];
+        const t1 = at(d + .52 + cu, 1), t2 = at(d - .52 + cu, 1), nt = at(d + cu * .5, .58);
         g.beginPath(); g.moveTo(e.x, e.y);
-        g.quadraticCurveTo(e.x + Math.cos(an + .5 + fl) * l, e.y + Math.sin(an + .5 + fl) * l, e.x + Math.cos(an + .28 + fl) * l * 1.05, e.y + Math.sin(an + .28 + fl) * l * 1.05);
-        g.lineTo(e.x + Math.cos(an + fl) * l * .7, e.y + Math.sin(an + fl) * l * .7);
-        g.lineTo(e.x + Math.cos(an - .28 + fl) * l * 1.05, e.y + Math.sin(an - .28 + fl) * l * 1.05);
-        g.quadraticCurveTo(e.x + Math.cos(an - .5 + fl) * l, e.y + Math.sin(an - .5 + fl) * l, e.x, e.y);
+        g.bezierCurveTo(...at(d + .28, .35), ...at(d + .5 + cu * .6, .7), ...t1);
+        g.quadraticCurveTo(...at(d + .2 + cu, .9), ...nt);
+        g.quadraticCurveTo(...at(d - .2 + cu, .9), ...t2);
+        g.bezierCurveTo(...at(d - .5 + cu * .6, .7), ...at(d - .28, .35), e.x, e.y);
         g.fill();
+        if (rays) { g.beginPath(); for (let k = -4; k <= 4; k++) { const an = d + k * .12 + cu * Math.abs(k) / 4; g.moveTo(e.x, e.y); g.lineTo(...at(an, .62 + Math.abs(k) * .07)); } g.stroke(); }
       }
-      fins(g) {
-        const p = this.p[2], fl = Math.sin(this.wob * 1.3) * .4;
-        for (const sd of [1, -1]) {
-          const an = this.a + Math.PI + sd * (1.05 + fl);
-          g.beginPath(); g.ellipse(p.x + Math.cos(an) * this.len * .1, p.y + Math.sin(an) * this.len * .1, this.len * .12, this.len * .05, an, 0, TAU); g.fill();
-        }
+      fin(g, s, side, len, spread, flap, rays) {
+        const out = s.a + side * Math.PI / 2, bx = s.x + Math.cos(out) * s.w * .75, by = s.y + Math.sin(out) * s.w * .75;
+        const d = s.a + Math.PI - side * (spread + flap);
+        const at = (an, k) => [bx + Math.cos(an) * len * k, by + Math.sin(an) * len * k];
+        g.beginPath(); g.moveTo(bx, by);
+        g.quadraticCurveTo(...at(d + side * .45, .7), ...at(d + side * .12, 1));
+        g.quadraticCurveTo(...at(d - side * .3, .95), ...at(d - side * .7, .55));
+        g.quadraticCurveTo(...at(d - side * .6, .25), bx, by);
+        g.fill();
+        if (rays) { g.beginPath(); for (let k = 0; k < 5; k++) { const an = d + side * (.3 - k * .2); g.moveTo(bx, by); g.lineTo(...at(an, .85 - Math.abs(k - 1.5) * .06)); } g.stroke(); }
       }
       shadow(g) {
-        g.save(); g.translate(9 * S, 13 * S); g.fillStyle = "rgba(3,30,50,.22)"; this.outline(g); g.fill(); this.tail(g); g.restore();
+        this.spine();
+        const ox = (6 + 22 * this.depth) * S, oy = (10 + 30 * this.depth) * S;
+        g.fillStyle = `rgba(4,20,22,${.16 - .08 * this.depth})`;
+        for (const [jx, jy] of [[0, 0], [3, 3]]) { g.save(); g.translate(ox + jx * S, oy + jy * S); this.outline(g); g.fill(); this.tailFin(g); g.restore(); }
       }
       draw(g) {
-        g.fillStyle = this.col; g.globalAlpha = .55; this.fins(g); this.tail(g); g.globalAlpha = 1;
-        this.outline(g); g.fill();
+        const sp = this.sp, L = this.len, k = this.kind, fl = Math.sin(this.wob * 1.2) * .25, detail = L > 60 * S;
+        // fins under the body, see-through
+        g.fillStyle = `rgba(${this.finC},.38)`; g.strokeStyle = `rgba(${this.finC},.3)`; g.lineWidth = Math.max(.5, Math.min(1.6, L * .004));
+        this.tailFin(g, detail);
+        for (const side of [1, -1]) { this.fin(g, sp[2], side, L * .25, .9, fl * side, detail); this.fin(g, sp[6], side, L * .12, 1.05, -fl * side * .6, false); }
+        // body
+        g.fillStyle = k.base; this.outline(g); g.fill();
         g.save(); this.outline(g); g.clip();
-        for (const s of this.spots) {
-          const p = this.p[s.i], q = this.p[s.i + 1], an = Math.atan2(p.y - q.y, p.x - q.x) + Math.PI / 2;
-          g.fillStyle = s.c; g.beginPath();
-          g.ellipse(p.x + Math.cos(an) * s.s * this.len * .1, p.y + Math.sin(an) * s.s * this.len * .1, this.len * .11 * s.r, this.len * .08 * s.r, an, 0, TAU); g.fill();
+        for (const p of this.patches) {
+          const s = sp[p.i], c = Math.cos(s.a + Math.PI / 2), si = Math.sin(s.a + Math.PI / 2), R = L * .12 * p.r;
+          g.save(); g.translate(s.x + c * s.w * p.s, s.y + si * s.w * p.s); g.rotate(s.a + p.rot); g.scale(p.st, 1);
+          // a main blob plus a few lobes gives a ragged, natural edge
+          for (const [lx, ly, lr] of [[0, 0, 1], ...p.lobes]) {
+            const r = R * lr, x = lx * R, y = ly * R, rg = g.createRadialGradient(x, y, 0, x, y, r);
+            rg.addColorStop(0, `rgba(${p.c},1)`); rg.addColorStop(.8, `rgba(${p.c},.97)`); rg.addColorStop(1, `rgba(${p.c},0)`);
+            g.fillStyle = rg; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+          }
+          g.restore();
         }
-        // soft highlight along the back
-        g.strokeStyle = "rgba(255,255,255,.25)"; g.lineWidth = this.len * .03; g.beginPath();
-        this.p.slice(1, 8).forEach((p, i) => i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)); g.stroke();
+        if (detail) { g.globalAlpha = k.scales || .045; g.fillStyle = scalePat; g.fillRect(this.x - L * 1.2, this.y - L * 1.2, L * 2.4, L * 2.4); g.globalAlpha = 1; }
+        // roundness: darker toward the edges, light along the back
+        g.strokeStyle = "rgba(10,20,20,.2)"; g.lineWidth = L * .07; this.outline(g); g.stroke();
+        g.strokeStyle = "rgba(10,20,20,.08)"; g.lineWidth = L * .17; g.stroke();
+        const back = () => { g.beginPath(); g.moveTo(sp[0].x, sp[0].y); for (let i = 1; i < 9; i++) g.lineTo(sp[i].x, sp[i].y); };
+        g.lineCap = "round";
+        if (k.metal) { g.globalCompositeOperation = "lighter"; g.strokeStyle = "rgba(255,240,200,.28)"; g.lineWidth = L * .09; back(); g.stroke(); g.globalCompositeOperation = "source-over"; }
+        g.strokeStyle = "rgba(255,255,255,.09)"; g.lineWidth = L * .12; back(); g.stroke();
+        g.strokeStyle = "rgba(255,255,255,.1)"; g.lineWidth = L * .055; back(); g.stroke();
         g.restore();
-        const h = this.p[0], an = this.a;
-        g.fillStyle = "#14121a";
-        for (const sd of [1, -1]) { g.beginPath(); g.arc(h.x + Math.cos(an + sd * 1.1) * this.len * .045, h.y + Math.sin(an + sd * 1.1) * this.len * .045, Math.max(1.6 * S, this.len * .014), 0, TAU); g.fill(); }
+        // dorsal fin along the back
+        g.strokeStyle = "rgba(20,30,30,.12)"; g.lineWidth = L * .014; g.beginPath(); g.moveTo(sp[3].x, sp[3].y);
+        for (let i = 4; i < 7; i++) g.lineTo(sp[i].x, sp[i].y); g.stroke(); g.lineCap = "butt";
+        // eyes and the little barbels by the mouth
+        const h = sp[0], er = Math.max(1.3 * S, L * .017);
+        for (const side of [1, -1]) {
+          const ea = h.a + side * 1.05, ex = h.x + Math.cos(ea) * h.w * .82 + Math.cos(h.a) * L * .02, ey = h.y + Math.sin(ea) * h.w * .82 + Math.sin(h.a) * L * .02;
+          g.fillStyle = "#101014"; g.beginPath(); g.arc(ex, ey, er, 0, TAU); g.fill();
+          if (detail) { g.fillStyle = "rgba(255,255,255,.7)"; g.beginPath(); g.arc(ex - er * .3, ey - er * .3, er * .35, 0, TAU); g.fill(); }
+          // (no whiskers: from above at this size they read as stray marks)
+        }
+        // deeper fish sink into the green-blue water
+        if (this.depth > .02) { g.fillStyle = `rgba(22,74,82,${this.depth * .5})`; this.outline(g); g.fill(); this.tailFin(g); }
       }
     }
 
@@ -192,32 +292,81 @@
         const cx = (x - W / 2) / (W * .36), cy = (y - H * .47) / (H * .3);
         if (cx * cx + cy * cy < 1) continue; // keep the middle clear for the name
         if (pads.some(p => Math.hypot(p.x - x, p.y - y) < (p.r + r) * 1.05)) continue;
-        pads.push({ x, y, r, rot: rnd(0, TAU), spin: rnd(-.0008, .0008), bob: rnd(0, TAU), flower: Math.random() < .4 });
+        const flower = Math.random() < .4; pads.push({ x, y, r, rot: rnd(0, TAU), spin: rnd(-.0004, .0004), bob: rnd(0, TAU), flower, spr: makePad(r, flower) });
       }
       petals.length = 0;
       for (let i = 0; i < (opt.ambient ? 10 : 16); i++) petals.push({ x: rnd(0, W), y: rnd(0, H), a: rnd(0, TAU), vx: rnd(-.12, .12), vy: rnd(.04, .16), s: rnd(5, 9) * S, va: rnd(-.01, .01) });
     };
-    const drawPad = (g, p) => {
-      const bob = Math.sin(t * .02 + p.bob) * 1.5 * S;
-      g.save(); g.translate(p.x, p.y + bob); g.rotate(p.rot);
-      g.fillStyle = "rgba(3,30,50,.25)"; g.beginPath(); g.moveTo(8 * S, 12 * S); g.arc(8 * S, 12 * S, p.r, .25, TAU - .25); g.closePath(); g.fill();
-      const gr = g.createRadialGradient(-p.r * .3, -p.r * .3, p.r * .1, 0, 0, p.r);
-      gr.addColorStop(0, "#7fbf5a"); gr.addColorStop(1, "#2f6b2c");
-      g.fillStyle = gr; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, p.r, .25, TAU - .25); g.closePath(); g.fill();
-      g.strokeStyle = "rgba(20,60,25,.45)"; g.lineWidth = 1.2 * S;
-      for (let k = 0; k < 9; k++) { const an = .45 + k * (TAU - .9) / 8; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(an) * p.r * .92, Math.sin(an) * p.r * .92); g.stroke(); }
-      if (p.flower) {
-        const fr = p.r * .55;
-        for (const [n, len, wid, c1, off] of [[8, 1, .38, "#f6a6c1", 0], [6, .72, .32, "#fbd0de", .3]]) {
-          for (let k = 0; k < n; k++) {
-            const an = k * TAU / n + off + Math.sin(t * .01 + p.bob) * .03;
-            g.fillStyle = c1; g.beginPath(); g.ellipse(Math.cos(an) * fr * len * .5, Math.sin(an) * fr * len * .5, fr * len * .55, fr * wid, an, 0, TAU); g.fill();
-            g.strokeStyle = "rgba(200,70,120,.35)"; g.lineWidth = 1 * S; g.stroke();
-          }
-        }
-        g.fillStyle = "#ffd75e"; g.beginPath(); g.arc(0, 0, fr * .22, 0, TAU); g.fill();
-      }
+    const petal = (g, an, len, wid, c0, c1, c2) => {
+      const c = Math.cos(an), s = Math.sin(an), px = -s * wid, py = c * wid;
+      const gr = g.createLinearGradient(0, 0, c * len, s * len);
+      gr.addColorStop(0, c0); gr.addColorStop(.55, c1); gr.addColorStop(1, c2);
+      g.fillStyle = gr; g.beginPath(); g.moveTo(0, 0);
+      g.bezierCurveTo(c * len * .3 + px, s * len * .3 + py, c * len * .8 + px * .8, s * len * .8 + py * .8, c * len, s * len);
+      g.bezierCurveTo(c * len * .8 - px * .8, s * len * .8 - py * .8, c * len * .3 - px, s * len * .3 - py, 0, 0);
+      g.fill(); g.stroke();
+    };
+    const drawLily = (g, fr, white) => {
+      g.save(); g.rotate(rnd(0, TAU));
+      g.shadowColor = "rgba(2,16,20,.4)"; g.shadowBlur = 8 * S; g.shadowOffsetX = 4 * S; g.shadowOffsetY = 6 * S;
+      g.strokeStyle = white ? "rgba(170,170,150,.35)" : "rgba(170,60,100,.3)"; g.lineWidth = .8;
+      const rings = white
+        ? [[12, 1, .26, "#f3f0e4", "#ffffff", "#fbf8f0"], [10, .82, .25, "#ecead8", "#ffffff", "#fffdf6"], [8, .62, .24, "#f1eed6", "#fffef8", "#ffffff"]]
+        : [[12, 1, .26, "#f7d9e2", "#f19bb8", "#de5f8d"], [10, .82, .25, "#fbe6ec", "#f5b2c8", "#e7709a"], [8, .62, .24, "#fff3f6", "#f9c8d7", "#f08cad"]];
+      rings.forEach(([n, l, w, a, b2, c2], ri) => {
+        if (ri) g.shadowColor = "rgba(90,30,50,.25)";
+        for (let k = 0; k < n; k++) petal(g, k * TAU / n + ri * .25 + rnd(-.06, .06), fr * l, fr * w * l, a, b2, c2);
+      });
+      g.shadowColor = "transparent";
+      const cg = g.createRadialGradient(0, 0, 0, 0, 0, fr * .22); cg.addColorStop(0, "#fff1a0"); cg.addColorStop(1, "#e3a92a");
+      g.fillStyle = cg; g.beginPath(); g.arc(0, 0, fr * .2, 0, TAU); g.fill();
+      g.fillStyle = "#f7c63c"; for (let k = 0; k < 16; k++) { const an = k * TAU / 16; g.beginPath(); g.arc(Math.cos(an) * fr * .2, Math.sin(an) * fr * .2, fr * .035, 0, TAU); g.fill(); }
       g.restore();
+    };
+    const makePad = (r, flower) => {
+      const m = r * 1.3 + 26 * S, c = document.createElement("canvas"); c.width = c.height = Math.ceil(m * 2 * DPR);
+      const g = c.getContext("2d"); g.scale(DPR, DPR); g.translate(m, m);
+      const notch = rnd(.16, .26), path = () => { g.beginPath(); g.moveTo(r * .04, 0); g.arc(0, 0, r, notch, TAU - notch); g.closePath(); }, h = rnd(-14, 10);
+      g.save(); g.shadowColor = "rgba(2,16,20,.55)"; g.shadowBlur = 14 * S; g.shadowOffsetX = 7 * S; g.shadowOffsetY = 11 * S;
+      g.fillStyle = "#2c5a22"; path(); g.fill(); g.restore();
+      const gr = g.createRadialGradient(-r * .25, -r * .3, r * .05, 0, 0, r);
+      gr.addColorStop(0, `hsl(${88 + h},42%,46%)`); gr.addColorStop(.7, `hsl(${98 + h},46%,31%)`); gr.addColorStop(1, `hsl(${104 + h},50%,22%)`);
+      g.fillStyle = gr; path(); g.fill();
+      g.save(); path(); g.clip();
+      for (let i = 0; i < 34; i++) { const a = rnd(0, TAU), d = rnd(0, r), s = rnd(2, 8) * S; g.fillStyle = Math.random() < .55 ? "rgba(20,45,15,.2)" : "rgba(200,215,120,.1)"; g.beginPath(); g.ellipse(Math.cos(a) * d, Math.sin(a) * d, s, s * rnd(.5, 1), a, 0, TAU); g.fill(); }
+      g.strokeStyle = "rgba(205,230,150,.2)"; g.lineWidth = Math.max(.8, r * .016);
+      for (let k = 0; k < 18; k++) { const an = notch + .12 + k * (TAU - 2 * notch - .24) / 17; g.beginPath(); g.moveTo(Math.cos(an) * r * .05, Math.sin(an) * r * .05); g.quadraticCurveTo(Math.cos(an + .06) * r * .5, Math.sin(an + .06) * r * .5, Math.cos(an) * r * .96, Math.sin(an) * r * .96); g.stroke(); }
+      const hl = g.createRadialGradient(-r * .35, -r * .4, 0, -r * .35, -r * .4, r * .75); hl.addColorStop(0, "rgba(255,255,240,.18)"); hl.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = hl; g.fillRect(-r, -r, 2 * r, 2 * r);
+      g.restore();
+      g.strokeStyle = "rgba(112,62,40,.55)"; g.lineWidth = Math.max(1, r * .03); g.beginPath(); g.arc(0, 0, r - g.lineWidth / 2, notch, TAU - notch); g.stroke();
+      g.strokeStyle = "rgba(220,240,190,.22)"; g.lineWidth = 1; g.beginPath(); g.arc(0, 0, r - g.lineWidth * 2.5, notch + .1, Math.PI * .9); g.stroke();
+      // a few water drops resting on the leaf
+      for (let i = 0; i < 3; i++) { const a = rnd(0, TAU), d = rnd(r * .3, r * .8), x = Math.cos(a) * d, y = Math.sin(a) * d, s = rnd(1.5, 3.2) * S;
+        g.fillStyle = "rgba(20,50,20,.35)"; g.beginPath(); g.arc(x + s * .3, y + s * .4, s, 0, TAU); g.fill();
+        g.fillStyle = "rgba(230,245,230,.55)"; g.beginPath(); g.arc(x, y, s, 0, TAU); g.fill();
+        g.fillStyle = "rgba(255,255,255,.9)"; g.beginPath(); g.arc(x - s * .35, y - s * .35, s * .35, 0, TAU); g.fill(); }
+      if (flower) drawLily(g, r * .6, Math.random() < .3);
+      return { c, m };
+    };
+    const drawPad = (g, p) => {
+      const bob = Math.sin(t * .02 + p.bob) * 1.2 * S;
+      g.save(); g.translate(p.x, p.y + bob); g.rotate(p.rot);
+      g.drawImage(p.spr.c, -p.spr.m, -p.spr.m, p.spr.m * 2, p.spr.m * 2);
+      g.restore();
+    };
+    // sun glinting off the surface
+    const glints = Array.from({ length: 46 }, () => ({ x: Math.random(), y: Math.random(), ph: rnd(0, TAU), sp: rnd(.03, .07), s: rnd(.8, 1.8) }));
+    const drawGlints = g => {
+      g.globalCompositeOperation = "lighter";
+      for (const q of glints) {
+        const v = Math.sin(t * q.sp + q.ph); if (v < .82) continue;
+        const a = (v - .82) / .18, x = q.x * W, y = q.y * H, s = q.s * S;
+        g.fillStyle = `rgba(255,250,230,${a * .85})`; g.beginPath(); g.arc(x, y, s * 1.4, 0, TAU); g.fill();
+        g.fillStyle = `rgba(255,250,230,${a * .25})`; g.fillRect(x - s * 7, y - .5, s * 14, 1); g.fillRect(x - .5, y - s * 5, 1, s * 10);
+        if (v > .995) { q.x = Math.random(); q.y = Math.random(); }
+      }
+      g.globalCompositeOperation = "source-over";
     };
 
     // ---- frame ----
@@ -230,7 +379,7 @@
       if (!(causN++ & 1)) {
         causG.clearRect(0, 0, caus.width, caus.height);
         causG.globalCompositeOperation = "lighter";
-        for (const [sc, sx, sy, al] of [[2.2, .25, .12, .16], [1.6, -.18, .2, .12]]) {
+        for (const [sc, sx, sy, al] of [[2.2, .25, .12, .1], [1.6, -.18, .2, .075]]) {
           causPat.setTransform(new DOMMatrix().translateSelf(t * sx * S * 2 / 3, t * sy * S * 2 / 3).scaleSelf(sc * S / 3));
           causG.globalAlpha = al * (1 - .4 * amb); causG.fillStyle = causPat; causG.fillRect(0, 0, caus.width, caus.height);
         }
@@ -252,7 +401,7 @@
       for (const k of fish) { if (!reduce) k.update(dt); k.shadow(ctx); }
       for (const k of fish) k.draw(ctx);
       // sky reflected on the surface
-      ctx.globalAlpha = .2 - .1 * amb;
+      ctx.globalAlpha = .13 - .06 * amb;
       const cx = (t * .15 * S) % W;
       ctx.drawImage(cloud, cx, 0, W, H); ctx.drawImage(cloud, cx - W, 0, W, H);
       ctx.globalAlpha = 1;
@@ -260,9 +409,11 @@
       for (const p of petals) {
         if (!reduce) { p.x += p.vx * dt * S; p.y += p.vy * dt * S; p.a += p.va * dt; }
         if (p.y > H + 20) { p.y = -20; p.x = rnd(0, W); } if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = "rgba(250,182,206,.92)";
-        ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * .5, 0, 0, TAU); ctx.fill(); ctx.restore();
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = "rgba(4,20,22,.18)";
+        ctx.beginPath(); ctx.ellipse(2 * S, 3 * S, p.s, p.s * .45, 0, 0, TAU); ctx.fill(); ctx.fillStyle = "rgba(246,178,200,.92)";
+        ctx.beginPath(); ctx.moveTo(-p.s, 0); ctx.quadraticCurveTo(0, -p.s * .7, p.s, 0); ctx.quadraticCurveTo(0, p.s * .7, -p.s, 0); ctx.fill(); ctx.restore();
       }
+      drawGlints(ctx);
       for (let i = ripples.length - 1; i >= 0; i--) {
         const r = ripples[i]; r.r += r.v * dt * S; const a = 1 - r.r / r.max;
         if (a <= 0) { ripples.splice(i, 1); continue; }
@@ -287,11 +438,12 @@
       if (reduce) frame(performance.now());
     };
 
-    causPat = makeCaustics();
+    causPat = makeCaustics(); scalePat = makeScales();
     caus = document.createElement("canvas"); causG = caus.getContext("2d");
     resize();
     const count = Math.round(opt.fish * Math.min(1.2, Math.max(.6, W * H / (1400 * 850))));
     for (let i = 0; i < count; i++) fish.push(new Koi());
+    fish.sort((a, b) => b.depth - a.depth); // deepest first, so shallow koi pass over them
     for (let i = 0; i < 400 && !reduce; i++) fish.forEach(k => k.update(1)); // let them settle into a natural spread
     addEventListener("resize", resize);
     document.fonts?.ready.then(() => { makeName(); if (reduce) frame(performance.now()); });
@@ -316,7 +468,6 @@
     });
     // ---- moving between sections: one big koi crosses the screen once. The deck shows the next
     // section behind it, using the wavy edge this reports every frame.
-    let run = null;
     ov = document.createElement("canvas"); ov.id = "swim"; ov.setAttribute("aria-hidden", "true");
     og = ov.getContext("2d"); document.body.appendChild(ov); ov.width = W * DPR; ov.height = H * DPR;
     const ease = u => .5 - .5 * Math.cos(Math.PI * Math.min(1, u));
@@ -342,8 +493,7 @@
           og.strokeStyle = `rgba(255,255,255,${al})`; og.lineWidth = lw; og.beginPath();
           pts.forEach(([x, y], k) => k ? og.lineTo(x + off, y) : og.moveTo(x + off, y)); og.stroke();
         }
-        og.save(); og.translate(14, 20); og.fillStyle = "rgba(3,30,50,.3)"; big.outline(og); og.fill(); og.restore();
-        big.draw(og);
+        big.shadow(og); big.draw(og);
       } else { run = null; c.onDone(); }
     };
     window.pond = {
