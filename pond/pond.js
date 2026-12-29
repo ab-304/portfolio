@@ -404,12 +404,9 @@
       // the name, under the water, wobbling
       amb += (ambTo - amb) * Math.min(1, .07 * dt);
       if (nameC && amb < .98) {
-        const x0 = W / 2 - nameC.w / 2, y0 = nameY - nameC.h / 2, strip = 4;
+        // the name holds still (no ripple wobble)
         ctx.globalAlpha = .93 * (1 - amb);
-        for (let y = 0; y < nameC.h; y += strip) {
-          const dx = Math.sin(y * .045 + t * .05) * 3.2 * S + Math.sin(y * .013 - t * .03) * 2 * S;
-          ctx.drawImage(nameC, 0, y * DPR, nameC.width, strip * DPR, x0 + dx, y0 + y, nameC.w, strip);
-        }
+        ctx.drawImage(nameC, Math.round(W / 2 - nameC.w / 2), Math.round(nameY - nameC.h / 2), nameC.w, nameC.h);
         ctx.globalAlpha = 1;
       }
       for (const k of fish) { if (!reduce) k.update(dt); k.shadow(ctx); }
