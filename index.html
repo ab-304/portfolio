@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aishwarya Baliga B portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a developer, with an intro, featured projects, skills, experience and education timeline, certifications, achievements and contact section. Dark comic-book look with hot magenta and cyan, halftone dots, speed lines and an illustrated terminal over a night skyline. Also known as a dev portfolio, personal site or resume website.">
+<meta name="claude:search" content="A personal portfolio website for a developer, with an intro, featured projects, skills, experience and education timeline, certifications, achievements and contact section. Dark comic-book look with hot magenta and cyan, halftone dots, speed lines and an illustrated terminal over a night skyline, with glitch, floating and scroll-in animations. Also known as a dev portfolio, personal site or resume website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -116,6 +116,44 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}#cursor{animation:none!important}}
 @keyframes blink{50%{opacity:0}}
 #cursor{animation:blink 1s steps(1) infinite}
+
+/* motion: only for people who haven't asked their device to reduce it */
+@media(prefers-reduced-motion:no-preference){
+  .hero>div:first-child>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+  .hero>div:first-child>:nth-child(2){animation:up .7s .08s cubic-bezier(.2,.7,.2,1) both,glitch 6s 2s infinite}
+  .hero>div:first-child>:nth-child(3){animation-delay:.16s}
+  .hero>div:first-child>:nth-child(4){animation-delay:.24s}
+  .hero>div:first-child>:nth-child(5){animation-delay:.32s}
+  .hero>div:first-child>:nth-child(6){animation-delay:.4s}
+  .art{animation:pop .9s .2s cubic-bezier(.2,.8,.2,1.15) both}
+  .float{animation:float 5s ease-in-out infinite}
+  .wobble{transform-box:fill-box;transform-origin:center;animation:wobble 3.2s ease-in-out infinite}
+  .gl{animation:slide 2.6s steps(1) infinite}.gl2{animation-delay:-.9s}.gl3{animation-delay:-1.7s}
+  #speed line{animation:flick 2.4s ease-in-out infinite}
+  #speed line:nth-child(3n){animation-delay:-.8s}#speed line:nth-child(3n+1){animation-delay:-1.6s}
+  .work{animation:drift 40s linear infinite}
+  .logo:hover{animation:glitch .6s}
+  .card{transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 #d63f86}
+  .cover s{transition:transform .5s}.card:hover .cover s{transform:rotate(30deg) scale(1.12)}
+  .tags li{transition:transform .15s,background-color .15s}.tags li:hover{transform:translateY(-2px);background:rgba(45,226,230,.12)}
+  .fact,.list li{transition:transform .2s}.fact:hover,.list li:hover{transform:translateX(6px)}
+  @supports(animation-timeline:view()){
+    .band h2,.card,.fact,.sk>div,.tl li,.list li,.mail{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  }
+}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.92) rotate(-2deg)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:.3;translate:0 40px}to{opacity:1;translate:none}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes wobble{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.06)}}
+@keyframes slide{0%{transform:none}35%{transform:translateX(26px)}60%{transform:translateX(-16px)}80%{transform:translateX(8px)}}
+@keyframes flick{0%,100%{opacity:.55}50%{opacity:.12}}
+@keyframes drift{to{background-position:90px 45px}}
+@keyframes glitch{0%,90%,100%{text-shadow:5px 4px 0 var(--mag),-3px -2px 0 var(--cy);transform:none}
+  92%{text-shadow:-6px 3px 0 var(--mag),5px -3px 0 var(--cy);transform:translateX(3px) skewX(-6deg)}
+  94%{text-shadow:7px -2px 0 var(--mag),-6px 3px 0 var(--cy);transform:translateX(-4px)}
+  96%{text-shadow:3px 5px 0 var(--mag),-2px -4px 0 var(--cy);transform:skewX(4deg)}}
 </style>
 </head>
 <body>
@@ -184,7 +222,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
           <rect x="482" y="430" width="120" height="6" fill="#ff2e88" opacity=".7"/><rect x="128" y="455" width="80" height="5" fill="#ff2e88" opacity=".7"/>
         </g>
         <!-- terminal -->
-        <g transform="rotate(-6 300 300)">
+        <g class="float"><g transform="rotate(-6 300 300)">
           <polygon points="98,420 440,420 470,470 128,470" fill="#120b1c" opacity=".35"/>
           <rect x="108" y="196" width="340" height="226" rx="10" fill="#2de2e6"/>
           <rect x="96" y="186" width="340" height="226" rx="10" fill="#120b1c" stroke="#f8eefb" stroke-width="4"/>
@@ -201,14 +239,14 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
           </g>
           <rect id="cursor" x="138" y="384" width="11" height="18" fill="#2de2e6"/>
           <!-- glitch slices -->
-          <rect x="70" y="288" width="60" height="5" fill="#2de2e6"/><rect x="400" y="348" width="70" height="4" fill="#ff2e88"/><rect x="330" y="226" width="80" height="3" fill="#fff"/>
-        </g>
+          <rect class="gl" x="70" y="288" width="60" height="5" fill="#2de2e6"/><rect class="gl gl2" x="400" y="348" width="70" height="4" fill="#ff2e88"/><rect class="gl gl3" x="330" y="226" width="80" height="3" fill="#fff"/>
+        </g></g>
         <!-- burst -->
-        <g transform="translate(108 108) rotate(-10)">
+        <g transform="translate(108 108) rotate(-10)"><g class="wobble">
           <polygon points="0,-74 16,-36 54,-58 40,-18 82,-12 44,8 66,44 24,32 16,76 -4,38 -36,66 -30,24 -74,22 -38,-2 -66,-38 -24,-30 -26,-72" fill="#120b1c" transform="translate(7 7)"/>
           <polygon points="0,-74 16,-36 54,-58 40,-18 82,-12 44,8 66,44 24,32 16,76 -4,38 -36,66 -30,24 -74,22 -38,-2 -66,-38 -24,-30 -26,-72" fill="#2de2e6" stroke="#120b1c" stroke-width="4"/>
           <text x="2" y="12" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="34" fill="#120b1c">&lt;/&gt;</text>
-        </g>
+        </g></g>
       </g>
       <polygon points="18,8 592,0 584,572 0,580" fill="none" stroke="#f8eefb" stroke-width="5"/>
     </svg>
