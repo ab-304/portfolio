@@ -205,13 +205,13 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
       <polygon points="18,8 592,0 584,572 0,580" fill="none" stroke="#f8eefb" stroke-width="5"/>
     </svg>
   </div>
-  <p class="note">Sample content: name, projects and experience are placeholders until you send your real details.</p>
+  <p class="note">Sample content: the name, intro, about, skills and experience are placeholders until you send your real details. The projects are real.</p>
 </section>
 
 <section class="band work dots" id="work">
   <div class="wrap">
     <h2>Selected work</h2>
-    <p class="sub">A few things I've designed, built and shipped, from side projects to production apps.</p>
+    <p class="sub">Projects I've designed and built, from machine learning to full-stack web apps.</p>
     <div class="grid" id="projects"></div>
   </div>
 </section>
@@ -271,10 +271,8 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
 <script>
 {
   const projects = [
-    {name:"Pulseboard", color:"#2de2e6", desc:"Real-time dashboard that streams app metrics over WebSockets and flags anomalies before users notice.", tags:["React","Node.js","WebSockets","Postgres"], code:"https://github.com/", demo:"#"},
-    {name:"Inkwell", color:"#ffd3e7", desc:"Markdown notes app with offline sync, full-text search and a keyboard-first editor.", tags:["TypeScript","IndexedDB","PWA"], code:"https://github.com/", demo:"#"},
-    {name:"Routewise", color:"#ff7ab5", desc:"Command-line tool that profiles slow API routes and suggests caching and query fixes.", tags:["Python","FastAPI","Redis"], code:"https://github.com/", demo:"#"},
-    {name:"Halftone", color:"#f8eefb", desc:"Browser toy that turns any photo into a comic-style halftone print you can export.", tags:["Canvas","WebGL","Vite"], code:"https://github.com/", demo:"#"}
+    {name:"Phishing Email Detector", color:"#2de2e6", desc:"Classifies emails as phishing or safe with NLP and scikit-learn, trained on about 82,000 real emails. The best model, a Random Forest on TF-IDF plus hand-built features such as link counts and urgency words, catches 98.9% of phishing emails across 16,416 test messages. A Streamlit demo shows the verdict, the confidence and the words behind it.", tags:["Python","scikit-learn","NLP","TF-IDF","Streamlit"], code:"https://github.com/ab-304/phishing-email-detector"},
+    {name:"SkillBridge", color:"#ffd3e7", desc:"Full-stack platform that connects students with startup projects and mentors. Students build profiles and apply to projects, startups post opportunities and pick their teams, and admins oversee users and activity. The backend falls back to an in-memory store when MongoDB isn't available.", tags:["React","Vite","Tailwind CSS","Node.js","Express","MongoDB"], code:"https://github.com/ab-304/SkillBridge"}
   ];
   const skills = [
     {group:"Languages", items:["TypeScript","JavaScript","Python","SQL","Java"]},
@@ -297,7 +295,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
       <div class="body">
         <p>${esc(p.desc)}</p>
         ${tags(p.tags)}
-        <div class="links"><a href="${esc(p.code)}">Code</a><a href="${esc(p.demo)}">Live demo</a></div>
+        <div class="links"><a href="${esc(p.code)}">View code on GitHub</a>${p.demo ? `<a href="${esc(p.demo)}">Live demo</a>` : ""}</div>
       </div>
     </article>`).join("");
 
