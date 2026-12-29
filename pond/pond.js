@@ -155,9 +155,9 @@
         this.turn += rnd(-.05, .05); this.turn *= .97;
         let want = this.a + this.turn * 2, speed = this.base;
         // food pulls nearby fish
-        let best = null, bd = 520 * S;
+        let best = null, bd = Math.hypot(W, H);
         for (const f of food) { const d = Math.hypot(f.x - this.x, f.y - this.y); if (d < bd) { bd = d; best = f; } }
-        if (best) { want = Math.atan2(best.y - this.y, best.x - this.x); speed = 2.1; if (bd < 12 * S) { best.eaten = true; ripples.push({ x: best.x, y: best.y, r: 4 * S, max: 34 * S, v: .9 }); } }
+        if (best) { want = Math.atan2(best.y - this.y, best.x - this.x); speed = bd < 80 * S ? 1.3 : 2.4; this.hungry = bd < 140 * S; if (bd < Math.max(12 * S, this.len * .12)) { best.eaten = true; ripples.push({ x: best.x, y: best.y, r: 4 * S, max: 34 * S, v: .9 }); } }
         // swim away from the cursor or finger
         const now = performance.now(), live = now - ptr.movedAt < 450 && now - ptr.fedAt > 1200 && !best;
         const pd = live ? Math.hypot(this.x - ptr.x, this.y - ptr.y) : 1e9, scare = 170 * S;
@@ -167,7 +167,7 @@
         const m = 70 * S;
         if (this.x < m || this.x > W - m || this.y < m || this.y > H - m) want = Math.atan2(H / 2 - this.y, W / 2 - this.x);
         let da = ((want - this.a + Math.PI) % TAU + TAU) % TAU - Math.PI;
-        const turnRate = pd < scare ? .14 : .05;
+        const turnRate = pd < scare ? .14 : best && this.hungry ? .12 : .05;
         this.a += Math.max(-turnRate, Math.min(turnRate, da)) * dt;
         this.v += (speed - this.v) * .03 * dt;
         this.wob += dt * (.1 + this.v * .09);
