@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aishwarya Baliga B portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a developer, with an intro, featured projects, skills, experience and education timeline, certifications, achievements and contact section. Dark comic-book look with hot magenta and cyan, halftone dots, speed lines and an illustrated terminal over a night skyline, with glitch, floating and scroll-in animations. Also known as a dev portfolio, personal site or resume website.">
+<meta name="claude:search" content="A personal portfolio website for a developer, with an intro, featured projects, skills, experience and education timeline, certifications, achievements and contact section. Dark comic-book look with hot magenta and cyan, halftone dots, speed lines and an illustrated terminal over a night skyline, with a parallax night-city hero where a giant name sits between skyline layers, glitch effects, a chapter counter and scroll-in animations. Also known as a dev portfolio, personal site or resume website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -30,9 +30,26 @@ nav a:not(.logo){text-decoration:none;color:var(--mute);font-weight:500;padding:
 nav a:not(.logo):hover{color:var(--cy)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto}
+.scene{position:relative;min-height:max(700px,calc(100svh - 62px));overflow:hidden;background:linear-gradient(#140a20 35%,#3b1236)}
+.stage{position:absolute;inset:0;pointer-events:none}
+.layer{position:absolute;will-change:transform}
+.sky,.bits{inset:0}
+.sky svg{width:100%;height:100%;display:block}
+.moon{right:8%;top:7%;width:clamp(170px,25vw,350px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 68% 30%,#fff 0 10%,transparent 10.5%),#ffd3e7;box-shadow:0 0 0 14px rgba(255,46,136,.12),0 0 90px rgba(255,46,136,.35)}
+.moon::after{content:"";position:absolute;inset:0;background:radial-gradient(#b8336f 1.7px,transparent 2.3px) 0 0/11px 11px;-webkit-mask-image:linear-gradient(35deg,#000 25%,transparent 65%);mask-image:linear-gradient(35deg,#000 25%,transparent 65%)}
+.far,.mid,.near{left:0;right:0;bottom:0}
+.far{height:46%}.mid{height:24%}.near{height:14%;bottom:-1px}
+.far svg,.mid svg,.near svg{width:100%;height:100%;display:block}
+.word{left:0;right:0;bottom:9%;text-align:center;white-space:nowrap;font:400 min(12.5vw,25vh)/.78 Bungee,Impact,sans-serif;color:#f8eefb}
+.word .wi{display:inline-block;text-shadow:.045em .035em 0 var(--mag),-.025em -.018em 0 var(--cy)}
+.word span{display:inline-block}
+.term{right:5%;top:17%;width:clamp(230px,30vw,440px)}
+.term svg{width:100%;height:auto;display:block}
+.bits span{position:absolute;font:500 15px "JetBrains Mono",monospace;color:var(--cy);opacity:.5}
+.bits span:nth-child(odd){color:#ff7ab5}
+.scene-text{position:relative;z-index:2;max-width:min(580px,48%);padding-top:clamp(36px,7vh,88px);margin-left:max(5vw,16px)}
 .hi{font-size:20px;color:var(--cy);margin:0 0 8px;font-weight:500}
-.hero h1{font-size:clamp(40px,6.4vw,76px);text-shadow:5px 4px 0 var(--mag),-3px -2px 0 var(--cy)}
+.scene h1{text-wrap:balance;font-size:clamp(32px,3.6vw,50px);text-shadow:5px 4px 0 var(--mag),-3px -2px 0 var(--cy)}
 .role{font-size:clamp(20px,2.4vw,26px);font-weight:700;margin:18px 0 12px}
 .role span{background:var(--mag);color:var(--dark);padding:0 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .lead{color:var(--mute);max-width:56ch;margin:0 0 26px}
@@ -45,8 +62,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cy);outline-offset:
 .social{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px}
 .social a{color:var(--mute);font-weight:500;padding:10px 0}
 .social a:hover{color:var(--cy)}
-.art{width:100%;height:auto;display:block}
-.note{max-width:1240px;margin:28px auto 0;font-size:14px;color:var(--mute)}
+#progress{position:absolute;left:0;bottom:-2px;height:3px;width:100%;background:var(--cy);transform-origin:0 50%;transform:scaleX(0)}
+nav a.on{color:var(--cy)!important}
+#chapter{position:fixed;left:20px;bottom:20px;z-index:6;display:flex;align-items:baseline;gap:8px;padding:8px 14px;background:rgba(18,11,28,.88);border:1.5px solid var(--mag);color:var(--ink);text-decoration:none;font-weight:500}
+#chapter b{font:400 22px Bungee,sans-serif;color:var(--cy)}
+#chapter span{color:var(--mute);font-size:14px}
+.work,#experience{position:relative;overflow:hidden}
+.work .wrap,#experience .wrap{position:relative;z-index:1}
+.side{position:absolute;right:1vw;top:8%;writing-mode:vertical-rl;font:400 clamp(60px,7.5vw,128px)/1 Bungee,sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(248,238,251,.2);pointer-events:none;will-change:transform}
+@media(max-width:1099px){.side,#chapter{display:none}}
 
 /* projects */
 .work{background:var(--berry);color:var(--ink);background-image:radial-gradient(rgba(255,46,136,.16) 1.3px,transparent 1.8px);background-size:9px 9px}
@@ -110,7 +134,13 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
 
 @media(max-width:520px){nav{gap:10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav a{flex:none}nav a[href="#about"]{display:none}nav a:not(.logo){font-size:15px;padding:10px 2px}}
 @media(max-width:820px){
-  .hero,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .about,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .scene{display:flex;flex-direction:column;min-height:0}
+  .scene-text{max-width:none;margin:0;padding:40px max(5vw,16px) 8px}
+  .stage{position:relative;height:clamp(380px,110vw,520px);order:2}
+  .moon{right:6%;top:4%;width:44vw}
+  .term{left:4%;right:auto;top:10%;width:62vw}
+  .word{font-size:12.5vw}
   .tl li{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}#cursor{animation:none!important}}
@@ -119,13 +149,16 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
 
 /* motion: only for people who haven't asked their device to reduce it */
 @media(prefers-reduced-motion:no-preference){
-  .hero>div:first-child>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
-  .hero>div:first-child>:nth-child(2){animation:up .7s .08s cubic-bezier(.2,.7,.2,1) both,glitch 6s 2s infinite}
-  .hero>div:first-child>:nth-child(3){animation-delay:.16s}
-  .hero>div:first-child>:nth-child(4){animation-delay:.24s}
-  .hero>div:first-child>:nth-child(5){animation-delay:.32s}
-  .hero>div:first-child>:nth-child(6){animation-delay:.4s}
-  .art{animation:pop .9s .2s cubic-bezier(.2,.8,.2,1.15) both}
+  .scene-text>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+  .scene-text>:nth-child(2){animation:up .7s .08s cubic-bezier(.2,.7,.2,1) both,glitch 6s 2s infinite}
+  .scene-text>:nth-child(3){animation-delay:.16s}
+  .scene-text>:nth-child(4){animation-delay:.24s}
+  .scene-text>:nth-child(5){animation-delay:.32s}
+  .scene-text>:nth-child(6){animation-delay:.4s}
+  .word span{animation:letter .9s calc(.35s + var(--i)*.07s) cubic-bezier(.2,.8,.2,1) both}
+  .word .wi{animation:wglitch 7s 3s infinite}
+  .moon{animation:glow 6s ease-in-out infinite}
+  .bits span{animation:bit var(--t,7s) var(--dl,0s) ease-in-out infinite}
   .float{animation:float 5s ease-in-out infinite}
   .wobble{transform-box:fill-box;transform-origin:center;animation:wobble 3.2s ease-in-out infinite}
   .gl{animation:slide 2.6s steps(1) infinite}.gl2{animation-delay:-.9s}.gl3{animation-delay:-1.7s}
@@ -142,8 +175,14 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
     .band h2,.card,.fact,.sk>div,.tl li,.list li,.mail{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
   }
 }
+@keyframes letter{from{opacity:0;transform:translateY(70%) rotate(6deg)}to{opacity:1;transform:none}}
+@keyframes bit{0%,100%{transform:translateY(0);opacity:.12}50%{transform:translateY(-40px);opacity:.65}}
+@keyframes glow{50%{box-shadow:0 0 0 22px rgba(255,46,136,.08),0 0 130px rgba(255,46,136,.5)}}
+@keyframes wglitch{0%,93%,100%{text-shadow:.045em .035em 0 var(--mag),-.025em -.018em 0 var(--cy);transform:none}
+  94%{text-shadow:-.05em .03em 0 var(--mag),.04em -.03em 0 var(--cy);transform:skewX(-8deg) translateX(.02em)}
+  96%{text-shadow:.07em -.02em 0 var(--mag),-.05em .03em 0 var(--cy);transform:translateX(-.03em)}
+  98%{text-shadow:.03em .05em 0 var(--mag),-.02em -.04em 0 var(--cy);transform:skewX(5deg)}}
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes pop{from{opacity:0;transform:scale(.92) rotate(-2deg)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:.3;translate:0 40px}to{opacity:1;translate:none}}
 @keyframes float{50%{transform:translateY(-12px)}}
 @keyframes wobble{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.06)}}
@@ -166,65 +205,35 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
     <a href="#certs">Awards</a>
     <a href="#contact">Contact</a>
   </nav>
+  <span id="progress"></span>
 </header>
+<a id="chapter" href="#intro"><b>01</b><span>/ 07</span> Intro</a>
 
 <main id="top">
-<section class="band">
-  <div class="hero">
-    <div>
-      <p class="hi">Hi, I'm</p>
-      <h1>Aishwarya Baliga B</h1>
-      <p class="role"><span>AI intern &amp; MCA student</span> building intelligent, full-stack apps</p>
-      <p class="lead">I work across Python, machine learning and full-stack web development, from NLP classifiers to React and Node platforms. I'm currently an AI Intern at KVP Business Solutions and studying for my MCA in Mangaluru.</p>
-      <div class="btns">
-        <a class="btn" href="#work">See my work</a>
-        <a class="btn alt" href="#contact">Get in touch</a>
-      </div>
-      <div class="social">
-        <a href="https://github.com/ab-304">GitHub</a>
-        <a href="https://www.linkedin.com/in/aishwarya-baliga-b-15b739322">LinkedIn</a>
-        <a href="#contact">Email</a>
-      </div>
+<section class="scene" id="intro" data-ch="Intro">
+  <div class="stage" aria-hidden="true">
+    <div class="layer sky" data-d=".55" data-m="6">
+      <svg viewBox="0 0 1440 800" preserveAspectRatio="xMaxYMin slice">
+        <defs>
+          <pattern id="skyDots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.6" fill="#ff2e88" opacity=".22"/></pattern>
+          <linearGradient id="skyFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".75" stop-color="#000"/></linearGradient>
+          <mask id="skyMask"><rect width="1440" height="800" fill="url(#skyFade)"/></mask>
+        </defs>
+        <rect width="1440" height="800" fill="url(#skyDots)" mask="url(#skyMask)"/>
+        <g id="speed" stroke="#ffd3e7" stroke-linecap="round"></g>
+      </svg>
     </div>
-
-    <svg class="art" viewBox="0 0 600 580" role="img" aria-label="Comic-style illustration of a code terminal floating over a night city skyline, with halftone dots and speed lines">
-      <defs>
-        <pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.3" fill="#8e1a52"/></pattern>
-        <pattern id="htc" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#2de2e6"/></pattern>
-        <pattern id="win" width="16" height="20" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="6" height="8" fill="#2de2e6" opacity=".75"/></pattern>
-        <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
-        <mask id="fm"><rect width="600" height="580" fill="url(#fade)"/></mask>
-        <clipPath id="panel"><polygon points="18,8 592,0 584,572 0,580"/></clipPath>
-        <clipPath id="moon"><circle cx="440" cy="150" r="96"/></clipPath>
-      </defs>
-      <g clip-path="url(#panel)">
-        <rect width="600" height="580" fill="#c93a7c"/>
-        <rect width="600" height="580" fill="url(#ht)" mask="url(#fm)"/>
-        <g id="speed" stroke="#fff" stroke-linecap="round"></g>
-        <circle cx="440" cy="150" r="96" fill="#ffd3e7"/>
-        <g clip-path="url(#moon)"><circle cx="400" cy="190" r="96" fill="url(#ht)" opacity=".55"/><circle cx="470" cy="118" r="26" fill="#fff" opacity=".6"/></g>
-        <!-- far skyline -->
-        <g fill="#a52a66">
-          <rect x="0" y="360" width="70" height="220"/><rect x="62" y="320" width="54" height="260"/><rect x="110" y="380" width="80" height="200"/>
-          <rect x="300" y="340" width="60" height="240"/><rect x="352" y="300" width="46" height="280"/><rect x="392" y="370" width="90" height="210"/><rect x="476" y="330" width="60" height="250"/><rect x="530" y="390" width="70" height="190"/>
-        </g>
-        <!-- mid skyline -->
-        <g fill="#6c1550">
-          <rect x="-4" y="430" width="96" height="150"/><rect x="84" y="400" width="62" height="180"/><polygon points="146,580 146,420 176,390 206,420 206,580"/>
-          <rect x="410" y="420" width="70" height="160"/><rect x="474" y="392" width="56" height="188"/><rect x="524" y="440" width="80" height="140"/>
-        </g>
-        <!-- near skyline -->
-        <g>
-          <rect x="0" y="480" width="150" height="100" fill="#1c1029"/><rect x="0" y="480" width="150" height="100" fill="url(#win)"/>
-          <rect x="128" y="455" width="80" height="125" fill="#1c1029"/><rect x="128" y="455" width="80" height="125" fill="url(#win)"/>
-          <rect x="380" y="470" width="110" height="110" fill="#1c1029"/><rect x="380" y="470" width="110" height="110" fill="url(#win)"/>
-          <rect x="482" y="430" width="120" height="150" fill="#1c1029"/><rect x="482" y="430" width="120" height="150" fill="url(#win)"/>
-          <rect x="482" y="430" width="120" height="6" fill="#ff2e88" opacity=".7"/><rect x="128" y="455" width="80" height="5" fill="#ff2e88" opacity=".7"/>
-        </g>
+    <div class="layer moon" data-d=".48" data-m="10"></div>
+    <div class="layer far" data-d=".36" data-m="16"><svg id="farS" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax slice"></svg></div>
+    <div class="layer word" data-d=".24" data-m="26"><span class="wi">Aishwarya</span></div>
+    <div class="layer bits" id="bits" data-d=".18" data-m="34"></div>
+    <div class="layer mid" data-d=".1" data-m="38"><svg id="midS" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice"><defs><pattern id="winM" width="18" height="22" patternUnits="userSpaceOnUse"><rect x="5" y="6" width="6" height="8" fill="#ff7ab5" opacity=".4"/></pattern></defs></svg></div>
+    <div class="layer term" data-d=".05" data-m="48">
+      <svg viewBox="20 20 470 470">
+        <defs><pattern id="htc" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#2de2e6"/></pattern></defs>
         <!-- terminal -->
         <g class="float"><g transform="rotate(-6 300 300)">
-          <polygon points="98,420 440,420 470,470 128,470" fill="#120b1c" opacity=".35"/>
-          <rect x="108" y="196" width="340" height="226" rx="10" fill="#2de2e6"/>
+                    <rect x="108" y="196" width="340" height="226" rx="10" fill="#2de2e6"/>
           <rect x="96" y="186" width="340" height="226" rx="10" fill="#120b1c" stroke="#f8eefb" stroke-width="4"/>
           <rect x="140" y="300" width="290" height="100" fill="url(#htc)" opacity=".18"/>
           <path d="M98 196 Q98 188 106 188 L434 188 L434 218 L98 218 Z" fill="#f8eefb"/>
@@ -247,14 +256,29 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
           <polygon points="0,-74 16,-36 54,-58 40,-18 82,-12 44,8 66,44 24,32 16,76 -4,38 -36,66 -30,24 -74,22 -38,-2 -66,-38 -24,-30 -26,-72" fill="#2de2e6" stroke="#120b1c" stroke-width="4"/>
           <text x="2" y="12" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="34" fill="#120b1c">&lt;/&gt;</text>
         </g></g>
-      </g>
-      <polygon points="18,8 592,0 584,572 0,580" fill="none" stroke="#f8eefb" stroke-width="5"/>
-    </svg>
+      </svg>
+    </div>
+    <div class="layer near" data-d="0" data-m="0"><svg id="nearS" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice"><defs><pattern id="winN" width="16" height="20" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="6" height="8" fill="#2de2e6" opacity=".75"/></pattern></defs></svg></div>
   </div>
-
+  <div class="scene-text">
+    <p class="hi">Hi, I'm</p>
+    <h1>Aishwarya Baliga B</h1>
+    <p class="role"><span>AI intern &amp; MCA student</span> building intelligent, full-stack apps</p>
+    <p class="lead">I work across Python, machine learning and full-stack web development, from NLP classifiers to React and Node platforms. I'm currently an AI Intern at KVP Business Solutions and studying for my MCA in Mangaluru.</p>
+    <div class="btns">
+      <a class="btn" href="#work">See my work</a>
+      <a class="btn alt" href="#contact">Get in touch</a>
+    </div>
+    <div class="social">
+      <a href="https://github.com/ab-304">GitHub</a>
+      <a href="https://www.linkedin.com/in/aishwarya-baliga-b-15b739322">LinkedIn</a>
+      <a href="#contact">Email</a>
+    </div>
+  </div>
 </section>
 
-<section class="band work" id="work">
+<section class="band work" id="work" data-ch="Work">
+  <div class="side" aria-hidden="true">Projects</div>
   <div class="wrap">
     <h2>Selected work</h2>
     <p class="sub">Projects I've built, from machine learning to full-stack web apps, solo and in teams.</p>
@@ -262,7 +286,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
   </div>
 </section>
 
-<section class="band" id="about">
+<section class="band" id="about" data-ch="About">
   <div class="wrap about">
     <div>
       <h2>About me</h2>
@@ -277,21 +301,22 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
   </div>
 </section>
 
-<section class="band skills">
+<section class="band skills" id="toolkit" data-ch="Toolkit">
   <div class="wrap">
     <h2>Toolkit</h2>
     <div class="sk" id="skills"></div>
   </div>
 </section>
 
-<section class="band" id="experience">
+<section class="band" id="experience" data-ch="Experience">
+  <div class="side" aria-hidden="true">Journey</div>
   <div class="wrap">
     <h2>Experience &amp; education</h2>
     <ol class="tl" id="timeline"></ol>
   </div>
 </section>
 
-<section class="band skills" id="certs">
+<section class="band skills" id="certs" data-ch="Awards">
   <div class="wrap cert">
     <div>
       <h2>Certifications</h2>
@@ -314,7 +339,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
   </div>
 </section>
 
-<section class="band contact dots" id="contact">
+<section class="band contact dots" id="contact" data-ch="Contact">
   <div class="wrap">
     <div>
       <h2>Let's connect</h2>
@@ -381,14 +406,92 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
     <li><div class="when">${esc(t.when)}</div>
       <div><h3>${esc(t.role)}</h3><p class="org">${esc(t.org)}</p><p>${esc(t.desc)}</p></div></li>`).join("");
 
-  const speed = document.getElementById("speed");
+  // hero scene: speed lines radiating from the moon
   let lines = "";
-  for (let i = 0; i < 22; i++) {
-    const a = (i / 22) * Math.PI * 2 + 0.12, r1 = 120 + (i % 3) * 18, r2 = 520;
-    const x1 = 440 + Math.cos(a) * r1, y1 = 150 + Math.sin(a) * r1, x2 = 440 + Math.cos(a) * r2, y2 = 150 + Math.sin(a) * r2;
-    lines += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke-width="${i % 2 ? 1.5 : 3}" opacity="${i % 2 ? .35 : .55}"/>`;
+  for (let i = 0; i < 26; i++) {
+    const a = (i / 26) * Math.PI * 2 + 0.12, r1 = 230 + (i % 3) * 30, r2 = 1500;
+    const x1 = 1150 + Math.cos(a) * r1, y1 = 220 + Math.sin(a) * r1, x2 = 1150 + Math.cos(a) * r2, y2 = 220 + Math.sin(a) * r2;
+    lines += `<line x1="${x1.toFixed(0)}" y1="${y1.toFixed(0)}" x2="${x2.toFixed(0)}" y2="${y2.toFixed(0)}" stroke-width="${i % 2 ? 1.5 : 3}" opacity="${i % 2 ? .25 : .45}"/>`;
   }
-  speed.innerHTML = lines;
+  document.getElementById("speed").innerHTML = lines;
+
+  // hero scene: three skyline layers from a seeded random, so they look the same on every visit
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const city = (id, W, H, min, max, fill, win, trim) => {
+    let x = -10, out = "";
+    while (x < W) {
+      const w = 50 + rnd() * 90, h = min + rnd() * (max - min), y = H - h;
+      out += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="${fill}"/>`;
+      if (win) out += `<rect x="${(x + 6).toFixed(0)}" y="${(y + 10).toFixed(0)}" width="${(w - 12).toFixed(0)}" height="${(h - 10).toFixed(0)}" fill="url(#${win})"/>`;
+      if (trim && rnd() > .55) out += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="5" fill="${trim}"/>`;
+      if (rnd() > .72) out += `<rect x="${(x + w / 2 - 2).toFixed(0)}" y="${(y - 34).toFixed(0)}" width="3" height="34" fill="${fill}"/>`;
+      x += w + rnd() * 14 - 4;
+    }
+    document.getElementById(id).insertAdjacentHTML("beforeend", out);
+  };
+  city("farS", 1440, 500, 170, 380, "#5a1a4e");
+  city("midS", 1440, 260, 60, 140, "#2b1238", "winM");
+  city("nearS", 1440, 160, 40, 100, "#0f0918", "winN", "#ff2e88");
+
+  // floating code glyphs
+  document.getElementById("bits").innerHTML = ["</>", "{ }", "01", "#", ";", "=>", "()", "[ ]", "&&", "//", "*", "::", "<>", "λ"]
+    .map(b => `<span style="left:${(45 + rnd() * 50).toFixed(1)}%;top:${(8 + rnd() * 58).toFixed(1)}%;--t:${(5 + rnd() * 6).toFixed(1)}s;--dl:${(-rnd() * 8).toFixed(1)}s">${esc(b)}</span>`).join("");
+
+  // giant name: one span per letter so the letters can rise in and spread apart
+  const wi = document.querySelector(".word .wi");
+  wi.innerHTML = [...wi.textContent].map((c, i) => `<span style="--i:${i}">${esc(c)}</span>`).join("");
+  const letters = [...wi.children];
+
+  // parallax on scroll and pointer, progress bar, chapter counter
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const layers = [...document.querySelectorAll(".stage [data-d]")];
+  const sides = [...document.querySelectorAll(".side")];
+  const prog = document.getElementById("progress"), stage = document.querySelector(".stage");
+  let mx = 0, my = 0, ticking = false;
+  const frame = () => {
+    ticking = false;
+    const y = scrollY, vh = innerHeight, H = document.documentElement.scrollHeight - vh;
+    prog.style.transform = `scaleX(${H > 0 ? Math.min(y / H, 1) : 0})`;
+    if (reduce) return;
+    // parallax starts once the scene reaches the top, so on phones (where it sits below the intro) it waits until you get there
+    const top = stage.getBoundingClientRect().top + y - 62, sy = Math.max(0, y - top);
+    if (sy < vh * 1.6) {
+      for (const l of layers) {
+        const d = +l.dataset.d, m = +l.dataset.m;
+        l.style.transform = `translate3d(${(mx * m).toFixed(1)}px,${(sy * d + my * m * .6).toFixed(1)}px,0)`;
+      }
+      const t = Math.min(sy / vh, 1), mid = (letters.length - 1) / 2;
+      letters.forEach((el, i) => { el.style.translate = `${((i - mid) * t * 22).toFixed(1)}px 0`; });
+    }
+    for (const el of sides) {
+      const b = el.parentElement.getBoundingClientRect();
+      if (b.bottom > 0 && b.top < vh) el.style.transform = `translateY(${((vh / 2 - (b.top + b.height / 2)) * .2).toFixed(1)}px)`;
+    }
+  };
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener("scroll", req, { passive: true });
+  addEventListener("resize", req);
+  if (!reduce && matchMedia("(pointer: fine)").matches) {
+    document.querySelector(".scene").addEventListener("pointermove", e => {
+      mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2; req();
+    });
+  }
+  frame();
+
+  const chap = document.getElementById("chapter");
+  const secs = [...document.querySelectorAll("[data-ch]")];
+  const pad = n => String(n).padStart(2, "0");
+  const secObs = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      const i = secs.indexOf(e.target);
+      chap.innerHTML = `<b>${pad(i + 1)}</b><span>/ ${pad(secs.length)}</span> ${esc(e.target.dataset.ch)}`;
+      chap.href = "#" + e.target.id;
+      document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+    }
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  secs.forEach(el => secObs.observe(el));
 
   document.getElementById("yr").textContent = new Date().getFullYear();
 
