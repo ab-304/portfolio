@@ -4,40 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aishwarya Baliga B · AI & full-stack developer</title>
-<meta name="claude:search" content="An interactive koi pond portfolio home page: sunlit water with koi swimming, lily pads with pink lotus flowers, drifting petals and a large serif name under the water. Tapping the water makes ripples and drops food that the fish swim to. Links lead to separate About, Projects, Experience and Contact pages. Also known as a dev portfolio, personal site or resume website.">
+<meta name="claude:search" content="An interactive koi pond portfolio home page: sunlit water with koi swimming, lily pads with pink lotus flowers, drifting petals and a large serif name under the water. Tapping the water makes ripples and drops food that the fish swim to. Scrolling, the arrow keys or swiping send a big koi across the screen that reveals the next section: About, Projects, Experience, Contact and a page for each project. Also known as a dev portfolio, personal site or resume website.">
 <meta name="description" content="Aishwarya Baliga B: AI intern and MCA student in Mangaluru building machine learning and full-stack web apps.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script>try{sessionStorage.getItem("swim")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&document.documentElement.classList.add("swim-in")}catch(e){}</script>
-
 </head>
-<body class="home">
+<body class="deck">
 <canvas id="pond" aria-hidden="true"></canvas>
-<header></header>
-<main class="hero-pond" id="hero">
+<main>
+<section tabindex="-1" class="panel" id="p-home" data-id="home" aria-label="Home">
+  <div class="hero-pond" id="hero">
   <p class="hello">hello, it's</p>
   <h1 class="sr">Aishwarya Baliga B</h1>
   <div class="under">
     <p class="tagline">Baliga B · AI intern at KVP Business Solutions · MCA student building machine learning and full-stack web apps</p>
     <div class="row">
-      <a class="btn solid" href="projects.html">See my projects</a>
-      <a class="btn" href="about.html">About me</a>
+      <a class="btn solid" href="#projects">See my projects</a>
+      <a class="btn" href="#about">About me</a>
     </div>
   </div>
-  <p class="hint">Tap the water to feed the koi</p>
+  <p class="hint"><span class="desk">Scroll or press the arrow keys to explore · tap the water to feed the koi</span><span class="touch">Swipe up to explore · tap the water to feed the koi</span></p>
+</div>
+</section>
+<section tabindex="-1" class="panel" id="p-about" data-id="about" aria-label="About">
+  <div class="wrap">
+  <div class="head about-head">
+    <h1>About me</h1>
+    <p>An MCA student and AI intern from Mangaluru who likes building things that are both intelligent and practical.</p>
+  </div>
+  <section class="about">
+    <div class="left">
+    <div class="tile bio" style="--n:0">
+      <p>I'm studying for my Master of Computer Applications at St Aloysius (Deemed to be University) – AIMIT Centre in Mangaluru, after a BCA from Canara College, where I graduated with a CGPA of 8.89.</p>
+      <p>I enjoy the whole journey of a project: cleaning data and training machine learning models in Python, then turning them into real apps with React, Node.js and Flask that people can use. My phishing detector, for example, catches 98.9% of phishing emails and explains each verdict.</p>
+      <p>Right now I'm an AI Intern at KVP Business Solutions, working on real-world business scenarios and the Salesforce ecosystem. Before that I interned in cyber security at Thiranex.</p>
+      <p>Outside the code I love hackathons and ideathons, and helping run college events as a coordinator and Master of Ceremonies.</p>
+      <div class="row" style="margin-top:24px"><a class="btn solid" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+    </div>
+      <div class="facts">
+        <div class="tile" style="--n:2"><b>AI Intern</b><span>KVP Business Solutions, Dec 2026 – Apr 2027</span></div>
+        <div class="tile" style="--n:3"><b>8.89 CGPA</b><span>BCA, Canara College</span></div>
+      </div>
+    </div>
+    <figure class="stand" id="stand">
+      <div class="glow" aria-hidden="true"></div>
+      <span class="rip" aria-hidden="true"></span><span class="rip" aria-hidden="true"></span><span class="rip" aria-hidden="true"></span>
+      <div class="tilt"><div class="float"><img src="photo.webp" width="760" height="1118" alt="Portrait of Aishwarya Baliga B"></div></div>
+      <figcaption class="nametag">Aishwarya Baliga B<span>AI Intern · Mangaluru</span></figcaption>
+    </figure>
+  </section>
+  <section id="toolkit">
+    <div class="sec-title"><h2>Toolkit</h2></div>
+    <div class="sk" id="skills"></div>
+  </section>
+  </div>
+</section>
+<section tabindex="-1" class="panel" id="p-projects" data-id="projects" aria-label="Projects">
+  <div class="wrap">
+  <div class="head">
+    <h1>Projects</h1>
+    <p>Machine learning and full-stack web apps, built solo and with my team. Open any project for what it does, how it was built and the code.</p>
+  </div>
+  <section class="pgrid" id="grid"></section>
+  </div>
+</section>
+<section tabindex="-1" class="panel" id="p-project" data-id="project" aria-label="Project"><div class="wrap" id="project"></div></section>
+<section tabindex="-1" class="panel" id="p-experience" data-id="experience" aria-label="Experience">
+  <div class="wrap">
+  <div class="head">
+    <h1>Experience</h1>
+    <p>Internships, education, and the awards and certifications along the way.</p>
+  </div>
+  <section><ol class="tl" id="timeline"></ol></section>
+  <section>
+    <div class="sec-title"><h2>Awards and certifications</h2></div>
+    <div class="aw">
+      <div class="tile win" style="--n:5"><span class="kicker">Achievements</span><ul class="list" id="ach"></ul></div>
+      <div class="tile" style="--n:6"><span class="kicker">Certifications</span><ul class="list" id="cert"></ul></div>
+    </div>
+  </section>
+  </div>
+</section>
+<section tabindex="-1" class="panel" id="p-contact" data-id="contact" aria-label="Contact">
+  <div class="wrap">
+  <div class="head">
+    <h1>Let's talk</h1>
+    <p>I'm open to AI/ML and full-stack roles, collaborations and hackathon teams. Email is the quickest way to reach me.</p>
+  </div>
+  <section class="contact">
+    <div class="tile mailbox" style="--n:0">
+      <span class="kicker">Email me</span>
+      <span class="addr" id="email">aishwaryabaliga386@<wbr>gmail.com</span>
+      <div>
+        <div class="row"><button class="btn solid" id="copy" type="button">Copy email</button><a class="btn" href="mailto:aishwaryabaliga386@gmail.com">Open mail app</a></div>
+        <p id="copied" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="links">
+      <a class="tile" id="li" style="--n:1"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></span><div><b>LinkedIn</b><span>Aishwarya Baliga B</span></div><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="tile" id="gh" style="--n:2"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></span><div><b>GitHub</b><span>github.com/ab-304</span></div><span class="arrow" aria-hidden="true">→</span></a>
+      <div class="tile" style="--n:3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Mangaluru</b><span>Karnataka, India (IST)</span></div></div>
+    </div>
+  </section>
+    <p class="copy">© <span id="year"></span> Aishwarya Baliga B · Mangaluru, India</p>
+  </div>
+</section>
 </main>
+<nav class="dots" id="dots" aria-label="Sections"></nav>
 <script src="data.js"></script>
 <script src="layout.js"></script>
-<script>
-  window.POND = {
-    name: "Aishwarya", fish: 10,
-    onLayout(y, fs) {
-      const h = document.getElementById("hero");
-      h.style.setProperty("--ny", y + "px"); h.style.setProperty("--fs", fs + "px");
-    }
-  };
-</script>
+<script>window.POND = { name: "Aishwarya", fish: 10, onLayout(y, fs) { const h = document.getElementById("hero"); h.style.setProperty("--ny", y + "px"); h.style.setProperty("--fs", fs + "px"); } };</script>
 <script src="pond.js"></script>
+<script src="deck.js"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a);
     let W = 0, H = 0, S = 1, DPR = 1, t = 0, last = 0, raf = 0;
-    let causN = 0, floor, cloud, shade, causPat, caus, causG, nameC = null, nameY = 0, trans = null;
+    let amb = 0, ambTo = 0, causN = 0, floor, cloud, shade, shadeA, causPat, caus, causG, nameC = null, nameY = 0, ov = null, og = null;
     const fish = [], pads = [], petals = [], ripples = [], food = [];
     const ptr = { x: -9999, y: -9999 };
 
@@ -42,12 +42,12 @@
       }
       return c;
     };
-    const makeShade = () => {
+    const makeShade = (ambient) => {
       const [c, g] = layer();
       const rg = g.createRadialGradient(W / 2, H * .45, Math.min(W, H) * .25, W / 2, H / 2, Math.max(W, H) * .78);
-      rg.addColorStop(0, "rgba(4,24,40,0)"); rg.addColorStop(1, `rgba(4,24,40,${opt.ambient ? .75 : .55})`);
+      rg.addColorStop(0, "rgba(4,24,40,0)"); rg.addColorStop(1, `rgba(4,24,40,${ambient ? .75 : .55})`);
       g.fillStyle = rg; g.fillRect(0, 0, W, H);
-      if (opt.ambient) { g.fillStyle = "rgba(6,30,50,.35)"; g.fillRect(0, 0, W, H); }
+      if (ambient) { g.fillStyle = "rgba(6,30,50,.35)"; g.fillRect(0, 0, W, H); }
       return c;
     };
     // a tileable web of bright lines, like sunlight through ripples
@@ -232,14 +232,15 @@
         causG.globalCompositeOperation = "lighter";
         for (const [sc, sx, sy, al] of [[2.2, .25, .12, .16], [1.6, -.18, .2, .12]]) {
           causPat.setTransform(new DOMMatrix().translateSelf(t * sx * S * 2 / 3, t * sy * S * 2 / 3).scaleSelf(sc * S / 3));
-          causG.globalAlpha = opt.ambient ? al * .6 : al; causG.fillStyle = causPat; causG.fillRect(0, 0, caus.width, caus.height);
+          causG.globalAlpha = al * (1 - .4 * amb); causG.fillStyle = causPat; causG.fillRect(0, 0, caus.width, caus.height);
         }
       }
       ctx.globalCompositeOperation = "lighter"; ctx.drawImage(caus, 0, 0, W, H); ctx.globalCompositeOperation = "source-over";
       // the name, under the water, wobbling
-      if (nameC) {
+      amb += (ambTo - amb) * Math.min(1, .07 * dt);
+      if (nameC && amb < .98) {
         const x0 = W / 2 - nameC.w / 2, y0 = nameY - nameC.h / 2, strip = 4;
-        ctx.globalAlpha = .93;
+        ctx.globalAlpha = .93 * (1 - amb);
         for (let y = 0; y < nameC.h; y += strip) {
           const dx = Math.sin(y * .045 + t * .05) * 3.2 * S + Math.sin(y * .013 - t * .03) * 2 * S;
           ctx.drawImage(nameC, 0, y * DPR, nameC.width, strip * DPR, x0 + dx, y0 + y, nameC.w, strip);
@@ -251,7 +252,7 @@
       for (const k of fish) { if (!reduce) k.update(dt); k.shadow(ctx); }
       for (const k of fish) k.draw(ctx);
       // sky reflected on the surface
-      ctx.globalAlpha = opt.ambient ? .1 : .2;
+      ctx.globalAlpha = .2 - .1 * amb;
       const cx = (t * .15 * S) % W;
       ctx.drawImage(cloud, cx, 0, W, H); ctx.drawImage(cloud, cx - W, 0, W, H);
       ctx.globalAlpha = 1;
@@ -268,8 +269,9 @@
         ctx.strokeStyle = `rgba(255,255,255,${a * .7})`; ctx.lineWidth = 2 * S;
         for (const k of [1, .72, .45]) { ctx.beginPath(); ctx.ellipse(r.x, r.y, r.r * k, r.r * k * .82, 0, 0, TAU); ctx.stroke(); }
       }
-      ctx.drawImage(shade, 0, 0, W, H);
-      if (trans) carry(now);
+      ctx.globalAlpha = 1 - amb; ctx.drawImage(shade, 0, 0, W, H);
+      ctx.globalAlpha = amb; ctx.drawImage(shadeA, 0, 0, W, H); ctx.globalAlpha = 1;
+      if (run) carry(now);
       if (!reduce) raf = requestAnimationFrame(frame);
     };
 
@@ -278,8 +280,9 @@
       // soft water doesn't need every retina pixel; fewer pixels keeps the animation smooth on laptops
       DPR = Math.min(devicePixelRatio || 1, W * H > 1.1e6 ? 1 : 1.5); S = Math.max(.6, Math.min(1.25, Math.min(W, H) / 820));
       cv.width = W * DPR; cv.height = H * DPR;
+      if (ov) { ov.width = W * DPR; ov.height = H * DPR; }
       caus.width = Math.ceil(W / 3); caus.height = Math.ceil(H / 3); causN = 0;
-      floor = makeFloor(); cloud = makeClouds(); shade = makeShade(); makeName(); placePads();
+      floor = makeFloor(); cloud = makeClouds(); shade = makeShade(false); shadeA = makeShade(true); makeName(); placePads();
       for (const k of fish) { k.x = Math.min(W - 80, Math.max(80, k.x)); k.y = Math.min(H - 80, Math.max(80, k.y)); }
       if (reduce) frame(performance.now());
     };
@@ -291,7 +294,6 @@
     for (let i = 0; i < count; i++) fish.push(new Koi());
     for (let i = 0; i < 400 && !reduce; i++) fish.forEach(k => k.update(1)); // let them settle into a natural spread
     addEventListener("resize", resize);
-    if (reduce) { document.documentElement.classList.remove("swim-in"); try { sessionStorage.removeItem("swim"); } catch (e) {} }
     document.fonts?.ready.then(() => { makeName(); if (reduce) frame(performance.now()); });
 
     // tap the water: ripples and food; moving across it leaves small ripples
@@ -312,66 +314,52 @@
       const now = performance.now();
       if (now - lt > 110 && Math.hypot(e.clientX - lx, e.clientY - ly) > 24) { ripples.push({ x: e.clientX, y: e.clientY, r: 2 * S, max: 34 * S, v: 1 }); lx = e.clientX; ly = e.clientY; lt = now; }
     });
-    // ---- page changes: a big koi swims across from left to right. Going: the pond flows in behind it
-    // until it covers the page. Arriving: the new page opens under water and the koi swims across again,
-    // the water drawing back behind its tail. A top layer shows the live pond, cut to shape with clip-path.
-    let ov = null, og = null;
+    // ---- moving between sections: one big koi crosses the screen once. The deck shows the next
+    // section behind it, using the wavy edge this reports every frame.
+    let run = null;
+    ov = document.createElement("canvas"); ov.id = "swim"; ov.setAttribute("aria-hidden", "true");
+    og = ov.getContext("2d"); document.body.appendChild(ov); ov.width = W * DPR; ov.height = H * DPR;
     const ease = u => .5 - .5 * Math.cos(Math.PI * Math.min(1, u));
     const carry = now => {
-      const c = trans, big = c.big, len = c.len;
-      og.setTransform(DPR, 0, 0, DPR, 0, 0); og.drawImage(cv, 0, 0, W, H);
+      const c = run, big = c.big, len = c.len, d = c.dir;
       if (c.wait > 0) { c.wait--; c.start = now; }
       const u = (now - c.start) / c.dur, e = ease(u);
-      const hx = -len * .15 + (W + len * 1.45) * e, hy = H * .5 + Math.sin(e * Math.PI * 2) * H * .12;
+      const x0 = d > 0 ? -len * .1 : W + len * .1, x1 = d > 0 ? W + len * 1.15 : -len * 1.15;
+      const hx = x0 + (x1 - x0) * e, hy = H * .5 + Math.sin(e * Math.PI * 2) * H * .16 * d;
       const dx = hx - big.x, dy = hy - big.y;
       if (dx * dx + dy * dy > .01) big.a = Math.atan2(dy, dx);
       big.x = hx; big.y = hy; big.wob = (now - c.start) * .018; big.follow();
-      const amp = len * .045, wave = y => Math.sin(y * .011 + now * .004) * amp + Math.sin(y * .029 - now * .003) * amp * .45;
-      let minX = W, maxX = 0;
-      for (const p of big.p) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); }
+      const amp = len * .04, mid = big.p[4].x;
       const pts = [];
-      for (let k = 0; k <= 24; k++) { const y = -20 + (H + 40) * k / 24; pts.push([(c.dir === "in" ? maxX + len * .14 : minX - len * .34) + wave(y), y]); }
-      const edge = pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(",");
-      ov.style.clipPath = c.dir === "in" ? `polygon(-20px -20px,${edge},-20px ${H + 20}px)` : `polygon(${edge},${W + 20}px ${H + 20}px,${W + 20}px -20px)`;
-      // foam along the edge of the water
-      for (const [off, al, lw] of [[0, .55, 3], [c.dir === "in" ? -16 : 16, .22, 2]]) {
-        og.strokeStyle = `rgba(255,255,255,${al})`; og.lineWidth = lw; og.beginPath();
-        pts.forEach(([x, y], k) => k ? og.lineTo(x + off, y) : og.moveTo(x + off, y)); og.stroke();
+      for (let k = 0; k <= 24; k++) {
+        const y = -20 + (H + 40) * k / 24;
+        pts.push([Math.max(-40, Math.min(W + 40, mid + Math.sin(y * .011 + now * .004) * amp + Math.sin(y * .029 - now * .003) * amp * .45)), y]);
       }
-      og.save(); og.translate(14, 20); og.fillStyle = "rgba(3,30,50,.3)"; big.outline(og); og.fill(); og.restore();
-      big.draw(og);
-      if (u >= 1) {
-        if (c.dir === "in") { ov.style.clipPath = "none"; if (!c.went) { c.went = true; location.href = c.url; } }
-        else endCarry();
+      c.onMove(pts, d);
+      og.setTransform(DPR, 0, 0, DPR, 0, 0); og.clearRect(0, 0, W, H);
+      if (u < 1) {
+        for (const [off, al, lw] of [[0, .6, 3], [-14 * d, .25, 2]]) {
+          og.strokeStyle = `rgba(255,255,255,${al})`; og.lineWidth = lw; og.beginPath();
+          pts.forEach(([x, y], k) => k ? og.lineTo(x + off, y) : og.moveTo(x + off, y)); og.stroke();
+        }
+        og.save(); og.translate(14, 20); og.fillStyle = "rgba(3,30,50,.3)"; big.outline(og); og.fill(); og.restore();
+        big.draw(og);
+      } else { run = null; c.onDone(); }
+    };
+    window.pond = {
+      setHome(on) { ambTo = on ? 0 : 1; },
+      jumpHome(on) { amb = ambTo = on ? 0 : 1; },
+      busy: () => !!run,
+      // dir 1: the koi swims left to right; -1: right to left
+      carry(dir, onMove, onDone) {
+        if (reduce) { onDone(); return; }
+        const big = new Koi(), len = Math.max(240, Math.min(560, Math.hypot(W, H) * .34));
+        big.place(dir > 0 ? -len * .1 : W + len * .1, H * .5, dir > 0 ? 0 : Math.PI, len);
+        run = { dir, big, len, onMove, onDone, start: performance.now(), dur: 1150, wait: 1 };
       }
     };
-    const startCarry = (dir, url) => {
-      const big = new Koi(), len = Math.max(240, Math.min(560, Math.hypot(W, H) * .34));
-      big.place(-len * .2, H * .5, 0, len);
-      trans = { dir, url, big, len, start: performance.now(), dur: dir === "in" ? 1000 : 1150, wait: dir === "in" ? 0 : 2 };
-      ov = document.createElement("canvas"); ov.id = "swim"; ov.setAttribute("aria-hidden", "true");
-      ov.width = W * DPR; ov.height = H * DPR; ov.style.clipPath = dir === "in" ? "inset(0 100% 0 0)" : "none";
-      og = ov.getContext("2d"); document.body.appendChild(ov);
-    };
-    const endCarry = () => { trans = null; ov?.remove(); ov = og = null; };
     if (!reduce) {
-      let arriving = false;
-      try { arriving = sessionStorage.getItem("swim") === "1"; sessionStorage.removeItem("swim"); } catch (e) {}
-
-      let leaving = false;
-      document.addEventListener("click", e => {
-        const a = e.target.closest("a[href]");
-        if (!a || leaving || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute("download")) return;
-        const url = new URL(a.href, location.href);
-        if (url.origin !== location.origin || url.pathname === location.pathname || !/\.html$|\/$/.test(url.pathname)) return;
-        e.preventDefault(); leaving = true;
-        try { sessionStorage.setItem("swim", "1"); } catch (e) {}
-        startCarry("in", url.href);
-      });
-      addEventListener("pageshow", e => { if (e.persisted) { leaving = false; endCarry(); } });
-      if (arriving) startCarry("out");
       raf = requestAnimationFrame(frame);
-      document.documentElement.classList.remove("swim-in");
       document.addEventListener("visibilitychange", () => { cancelAnimationFrame(raf); if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } });
     }
   }

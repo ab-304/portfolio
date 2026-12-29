@@ -254,3 +254,23 @@ header{position:sticky;top:0;z-index:10}
 html.swim-in header,html.swim-in main,html.swim-in footer{visibility:hidden}
 @media(max-width:700px){nav[aria-label="Main"]{justify-content:space-between}nav[aria-label="Main"] a{padding:8px 9px;font-size:14.5px}}
 @media(max-width:400px){nav[aria-label="Main"] a{padding:8px 5px;font-size:14px}}
+
+/* one page: sections take turns filling the screen */
+body.deck{overflow:hidden;height:100svh}
+.panel{position:fixed;inset:0;z-index:1;display:none;overflow-y:auto;overscroll-behavior:contain;padding-bottom:64px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent;outline:0}
+.panel.on{display:block}
+.panel .wrap{padding-right:clamp(20px,5vw,64px)}
+#p-home{overflow:hidden;padding:0}
+#p-home .hero-pond{position:absolute}
+#swim{z-index:100}
+.copy{margin-top:40px;color:var(--mute);font-size:14px}
+.hint .touch{display:none}
+@media(hover:none){.hint .desk{display:none}.hint .touch{display:inline}}
+.dots{width:auto;margin:0;overflow:visible;order:0;position:fixed;right:clamp(10px,2vw,26px);top:50%;transform:translateY(-50%);z-index:80;display:flex;flex-direction:column;gap:6px}
+.dots a{position:relative;display:block;width:22px;height:22px;border-radius:50%}
+.dots a::before{content:"";position:absolute;inset:7px;border-radius:50%;background:rgba(255,255,255,.45);transition:transform .25s,background-color .25s}
+.dots a:hover::before{background:#fff;transform:scale(1.2)}
+.dots a.on::before{background:var(--red2);transform:scale(1.45)}
+.dots span{position:absolute;right:30px;top:50%;transform:translate(6px,-50%);opacity:0;padding:4px 10px;border-radius:99px;background:rgba(6,34,54,.85);border:1px solid rgba(255,255,255,.2);font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .2s,transform .2s}
+.dots a:hover span,.dots a:focus-visible span{opacity:1;transform:translate(0,-50%)}
+@media(max-width:700px){.dots{right:4px}.dots a{width:18px;height:18px}.dots a::before{inset:5px}}

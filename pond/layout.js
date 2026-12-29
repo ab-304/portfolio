@@ -16,7 +16,7 @@
   };
   window.cover = (p, i, big) => `<div class="cover">${p.team ? '<span class="badge">Team project</span>' : '<span class="badge ghost">Solo project</span>'}<span class="num">${String(i + 1).padStart(2, "0")}</span><svg viewBox="0 0 64 64" aria-hidden="true">${ICONS[p.icon]}</svg></div>`;
 
-  document.querySelector("header").innerHTML = `<div class="wrap">
+  const hd = document.querySelector("header"); if (hd) hd.innerHTML = `<div class="wrap">
     <a class="logo" href="index.html" aria-label="Aishwarya Baliga B, home">AB<i>.</i></a>
     <nav aria-label="Main">${links("on")}</nav></div>`;
   const ft = document.querySelector("footer"); if (ft) ft.innerHTML = `<div class="wrap">
