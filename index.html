@@ -58,6 +58,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cy);outline-offset:
 .cover{height:150px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:16px 18px}
 .cover b{font:400 clamp(26px,3vw,34px)/1 Bungee,sans-serif;color:var(--dark);position:relative}
 .cover i{position:absolute;inset:0;background-image:radial-gradient(rgba(18,11,28,.32) 1.4px,transparent 2px);background-size:9px 9px;-webkit-mask-image:linear-gradient(120deg,transparent 20%,#000 90%);mask-image:linear-gradient(120deg,transparent 20%,#000 90%)}
+.cover em{position:absolute;top:14px;left:18px;font:700 14px "Space Grotesk",sans-serif;font-style:normal;background:var(--dark);color:var(--ink);padding:3px 10px}
 .cover s{position:absolute;right:-30px;top:-40px;width:170px;height:170px;border-radius:50%;border:16px solid rgba(18,11,28,.18)}
 .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
 .body p{margin:0;color:var(--mute)}
@@ -211,7 +212,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
 <section class="band work dots" id="work">
   <div class="wrap">
     <h2>Selected work</h2>
-    <p class="sub">Projects I've designed and built, from machine learning to full-stack web apps.</p>
+    <p class="sub">Projects I've designed and built, from machine learning to full-stack web apps, some solo and some with a teammate.</p>
     <div class="grid" id="projects"></div>
   </div>
 </section>
@@ -272,7 +273,9 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
 {
   const projects = [
     {name:"Phishing Email Detector", color:"#2de2e6", desc:"Classifies emails as phishing or safe with NLP and scikit-learn, trained on about 82,000 real emails. The best model, a Random Forest on TF-IDF plus hand-built features such as link counts and urgency words, catches 98.9% of phishing emails across 16,416 test messages. A Streamlit demo shows the verdict, the confidence and the words behind it.", tags:["Python","scikit-learn","NLP","TF-IDF","Streamlit"], code:"https://github.com/ab-304/phishing-email-detector"},
-    {name:"SkillBridge", color:"#ffd3e7", desc:"Full-stack platform that connects students with startup projects and mentors. Students build profiles and apply to projects, startups post opportunities and pick their teams, and admins oversee users and activity. The backend falls back to an in-memory store when MongoDB isn't available.", tags:["React","Vite","Tailwind CSS","Node.js","Express","MongoDB"], code:"https://github.com/ab-304/SkillBridge"}
+    {name:"SkillBridge", color:"#ffd3e7", desc:"Full-stack platform that connects students with startup projects and mentors. Students build profiles and apply to projects, startups post opportunities and pick their teams, and admins oversee users and activity. The backend falls back to an in-memory store when MongoDB isn't available.", tags:["React","Vite","Tailwind CSS","Node.js","Express","MongoDB"], code:"https://github.com/ab-304/SkillBridge"},
+    {name:"FoodConnect", color:"#ff7ab5", team:true, desc:"Surplus food redistribution platform that links event organizers and caterers with verified NGOs and volunteers, so leftover cooked food reaches people instead of the bin. Donors post meals, NGOs accept them, volunteers handle pickup and delivery, and every donation is tracked to handover, with role-based dashboards and admin NGO verification.", tags:["React","Vite","Tailwind CSS","Node.js","Express","MongoDB","JWT"], code:"https://github.com/shif-b317/FoodConnect", demo:"https://foodconnect-inky.vercel.app/"},
+    {name:"Returnity", color:"#f8eefb", team:true, desc:"Lost and found management system where people report items and claim them back safely. Owners prove a claim through private verification markers that are never shown publicly, a rule-based score from 0 to 100 rates each claim, and admins approve or reject it with a full audit log. Passwords are hashed and every query is parameterized.", tags:["Python","Flask","MySQL","Jinja2","JavaScript"], code:"https://github.com/shif-b317/Returnity-Lost_And_Found_website"}
   ];
   const skills = [
     {group:"Languages", items:["TypeScript","JavaScript","Python","SQL","Java"]},
@@ -291,7 +294,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
 
   document.getElementById("projects").innerHTML = projects.map(p => `
     <article class="card">
-      <div class="cover" style="background:${esc(p.color)}"><i></i><s></s><b>${esc(p.name)}</b></div>
+      <div class="cover" style="background:${esc(p.color)}"><i></i><s></s>${p.team ? `<em>Team project</em>` : ""}<b>${esc(p.name)}</b></div>
       <div class="body">
         <p>${esc(p.desc)}</p>
         ${tags(p.tags)}
