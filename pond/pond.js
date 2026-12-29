@@ -14,6 +14,7 @@
     let W = 0, H = 0, S = 1, DPR = 1, t = 0, last = 0, raf = 0;
     let floor, cloud, shade, causPat, nameC = null, nameY = 0;
     const fish = [], pads = [], petals = [], ripples = [], food = [];
+    const ptr = { x: -9999, y: -9999 };
 
     // ---- static layers, rebuilt on resize ----
     const layer = () => { const c = document.createElement("canvas"); c.width = W * DPR; c.height = H * DPR; const g = c.getContext("2d"); g.scale(DPR, DPR); return [c, g]; };
@@ -101,21 +102,33 @@
         let best = null, bd = 520 * S;
         for (const f of food) { const d = Math.hypot(f.x - this.x, f.y - this.y); if (d < bd) { bd = d; best = f; } }
         if (best) { want = Math.atan2(best.y - this.y, best.x - this.x); speed = 2.1; if (bd < 12 * S) { best.eaten = true; ripples.push({ x: best.x, y: best.y, r: 4 * S, max: 34 * S, v: .9 }); } }
+        // swim away from the cursor or finger
+        const pd = Math.hypot(this.x - ptr.x, this.y - ptr.y), scare = 170 * S;
+        if (pd < scare) { want = Math.atan2(this.y - ptr.y, this.x - ptr.x); speed = 2.4 + 2.4 * (1 - pd / scare); this.scared = 40; }
+        else if (this.scared > 0) { this.scared -= dt; speed = Math.max(speed, 1.8); }
         // stay in the pond
         const m = 70 * S;
         if (this.x < m || this.x > W - m || this.y < m || this.y > H - m) want = Math.atan2(H / 2 - this.y, W / 2 - this.x);
         let da = ((want - this.a + Math.PI) % TAU + TAU) % TAU - Math.PI;
-        this.a += Math.max(-.05, Math.min(.05, da)) * dt;
+        const turnRate = pd < scare ? .14 : .05;
+        this.a += Math.max(-turnRate, Math.min(turnRate, da)) * dt;
         this.v += (speed - this.v) * .03 * dt;
         this.wob += dt * (.12 + this.v * .1);
         const side = Math.sin(this.wob) * .6;
         this.x += (Math.cos(this.a) * this.v - Math.sin(this.a) * side * .3) * dt * S;
         this.y += (Math.sin(this.a) * this.v + Math.cos(this.a) * side * .3) * dt * S;
+        this.follow();
+      }
+      follow() {
         this.p[0].x = this.x; this.p[0].y = this.y;
         for (let i = 1; i < this.n; i++) {
           const a = this.p[i - 1], b = this.p[i], d = Math.hypot(b.x - a.x, b.y - a.y) || 1;
           b.x = a.x + (b.x - a.x) / d * this.seg; b.y = a.y + (b.y - a.y) / d * this.seg;
         }
+      }
+      place(x, y, a, len) {
+        this.len = len; this.seg = len / this.n; this.x = x; this.y = y; this.a = a;
+        this.p.forEach((p, i) => { p.x = x - Math.cos(a) * this.seg * i; p.y = y - Math.sin(a) * this.seg * i; });
       }
       outline(g) {
         const P = this.p, n = this.n, L = [], R = [];
@@ -166,7 +179,7 @@
         g.restore();
         const h = this.p[0], an = this.a;
         g.fillStyle = "#14121a";
-        for (const sd of [1, -1]) { g.beginPath(); g.arc(h.x + Math.cos(an + sd * 1.1) * this.len * .045, h.y + Math.sin(an + sd * 1.1) * this.len * .045, 1.6 * S, 0, TAU); g.fill(); }
+        for (const sd of [1, -1]) { g.beginPath(); g.arc(h.x + Math.cos(an + sd * 1.1) * this.len * .045, h.y + Math.sin(an + sd * 1.1) * this.len * .045, Math.max(1.6 * S, this.len * .014), 0, TAU); g.fill(); }
       }
     }
 
@@ -269,6 +282,7 @@
     for (let i = 0; i < count; i++) fish.push(new Koi());
     for (let i = 0; i < 400 && !reduce; i++) fish.forEach(k => k.update(1)); // let them settle into a natural spread
     addEventListener("resize", resize);
+    if (reduce) { document.documentElement.classList.remove("swim-in"); try { sessionStorage.removeItem("swim"); } catch (e) {} }
     document.fonts?.ready.then(() => { makeName(); if (reduce) frame(performance.now()); });
 
     // tap the water: ripples and food; moving across it leaves small ripples
@@ -279,14 +293,61 @@
       for (let i = 0; i < 3; i++) food.push({ x: e.clientX + rnd(-18, 18) * S, y: e.clientY + rnd(-18, 18) * S, life: 600 });
       if (food.length > 24) food.splice(0, food.length - 24);
     });
+    addEventListener("pointermove", e => { ptr.x = e.clientX; ptr.y = e.clientY; });
+    addEventListener("pointerdown", e => { ptr.x = e.clientX; ptr.y = e.clientY; });
+    document.documentElement.addEventListener("pointerleave", () => { ptr.x = ptr.y = -9999; });
+    addEventListener("pointerup", e => { if (e.pointerType !== "mouse") ptr.x = ptr.y = -9999; });
     let lx = 0, ly = 0, lt = 0;
     addEventListener("pointermove", e => {
       if (reduce || !onWater(e)) return;
       const now = performance.now();
       if (now - lt > 110 && Math.hypot(e.clientX - lx, e.clientY - ly) > 24) { ripples.push({ x: e.clientX, y: e.clientY, r: 2 * S, max: 34 * S, v: 1 }); lx = e.clientX; ly = e.clientY; lt = now; }
     });
+    // ---- page changes: a big koi swims across, the pond floods in behind it, then the next page drains out ----
+    const swim = (dir, done) => {
+      const o = document.createElement("canvas"); o.id = "swim"; o.setAttribute("aria-hidden", "true");
+      o.width = W * DPR; o.height = H * DPR; document.body.appendChild(o);
+      const g = o.getContext("2d"), big = new Koi(), diag = Math.hypot(W, H), len = Math.max(260, Math.min(620, diag * .38));
+      const sx = -len * .4, sy = H + len * .3, ex = W + len * 1.2, ey = -len * .6, a = Math.atan2(ey - sy, ex - sx);
+      big.place(sx, sy, a, len);
+      const head = u => { const w = Math.sin(u * Math.PI * 1.5) * H * .08; return [sx + (ex - sx) * u - Math.sin(a) * w, sy + (ey - sy) * u + Math.cos(a) * w]; };
+      const dur = 1150; let start = 0;
+      const step = now => {
+        if (!start) start = now;
+        const u = Math.min(1.35, (now - start) / dur), [hx, hy] = head(u);
+        big.a = Math.atan2(hy - big.y, hx - big.x) || a; big.x = hx; big.y = hy; big.wob += .35; big.follow();
+        const tail = big.p[big.n - 1], r = Math.max(0, Math.hypot(tail.x, tail.y - H) - len * .1);
+        g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, W, H);
+        g.save(); g.beginPath();
+        if (dir === "in") g.arc(0, H, r, 0, TAU); else { g.rect(0, 0, W, H); g.arc(0, H, r, 0, TAU, true); }
+        g.clip(); g.drawImage(cv, 0, 0, W, H); g.restore();
+        if (r > 0 && r < diag) for (const [k, al] of [[0, .6], [18, .3], [36, .15]]) { g.strokeStyle = `rgba(255,255,255,${al})`; g.lineWidth = 3; g.beginPath(); g.arc(0, H, Math.max(1, r - k), 0, TAU); g.stroke(); }
+        g.save(); g.translate(14, 20); g.fillStyle = "rgba(3,30,50,.3)"; big.outline(g); g.fill(); g.restore();
+        big.draw(g);
+        if (r >= diag + 40 && u >= 1) { done?.(o); return; }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      return o;
+    };
     if (!reduce) {
-      raf = requestAnimationFrame(frame);
+      let arriving = false;
+      try { arriving = sessionStorage.getItem("swim") === "1"; sessionStorage.removeItem("swim"); } catch (e) {}
+
+      let leaving = false;
+      document.addEventListener("click", e => {
+        const a = e.target.closest("a[href]");
+        if (!a || leaving || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute("download")) return;
+        const url = new URL(a.href, location.href);
+        if (url.origin !== location.origin || url.pathname === location.pathname || !/\.html$|\/$/.test(url.pathname)) return;
+        e.preventDefault(); leaving = true;
+        try { sessionStorage.setItem("swim", "1"); } catch (e) {}
+        swim("in", () => { location.href = url.href; });
+      });
+      addEventListener("pageshow", e => { if (e.persisted) { leaving = false; document.getElementById("swim")?.remove(); } });
+      raf = requestAnimationFrame(frame); // the pond draws first in each frame, so the koi's water copies the fresh pond
+      if (arriving) swim("out", o => o.remove());
+      document.documentElement.classList.remove("swim-in");
       document.addEventListener("visibilitychange", () => { cancelAnimationFrame(raf); if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } });
     }
   }

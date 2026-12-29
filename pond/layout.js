@@ -18,8 +18,7 @@
 
   document.querySelector("header").innerHTML = `<div class="wrap">
     <a class="logo" href="index.html" aria-label="Aishwarya Baliga B, home">AB<i>.</i></a>
-    <nav aria-label="Main">${links("on")}</nav>
-    <a class="btn solid hire" href="contact.html">Let's talk</a></div>`;
+    <nav aria-label="Main">${links("on")}</nav></div>`;
   const ft = document.querySelector("footer"); if (ft) ft.innerHTML = `<div class="wrap">
     <span>© ${new Date().getFullYear()} Aishwarya Baliga B · Mangaluru, India</span>
     <nav aria-label="Footer">${links("on")}<a href="${S.github}">GitHub</a><a href="${S.linkedin}">LinkedIn</a></nav></div>`;
