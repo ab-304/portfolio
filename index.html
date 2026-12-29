@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aishwarya Baliga B portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a software engineer, with an intro, featured projects, skills, experience timeline and contact section. Dark comic-book look with hot magenta and cyan, halftone dots, speed lines and an illustrated terminal over a night skyline. Also known as a dev portfolio, personal site or resume website.">
+<meta name="claude:search" content="A personal portfolio website for a developer, with an intro, featured projects, skills, experience and education timeline, certifications, achievements and contact section. Dark comic-book look with hot magenta and cyan, halftone dots, speed lines and an illustrated terminal over a night skyline. Also known as a dev portfolio, personal site or resume website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cy);outline-offset:
 
 /* experience */
 .tl{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:0}
-.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;padding:24px 0;border-top:2px solid #3a2550}
+.tl li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 28px;padding:24px 0;border-top:2px solid #3a2550}
 .tl li:last-child{border-bottom:2px solid #3a2550}
 .when{font:500 15px "JetBrains Mono",monospace;color:var(--cy);padding-top:4px}
 .tl h3{font-size:22px}
@@ -100,10 +100,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cy);outline-offset:
 .mail{background:var(--dark);color:var(--ink);padding:24px;box-shadow:8px 8px 0 var(--mag)}
 .mail code{display:block;font:500 clamp(17px,2.2vw,22px) "JetBrains Mono",monospace;overflow-wrap:anywhere;margin-bottom:16px}
 .mail .btns .btn{box-shadow:5px 5px 0 var(--cy)}
+.cert{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px 56px}
+.list{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:18px}
+.list li{border-left:4px solid var(--mag);padding:2px 0 2px 16px}
+.list b{display:block;font-weight:700}
+.list span{color:var(--mute);font-size:15px}
 #copied{color:var(--cy);font-size:15px;min-height:1.4em;margin:12px 0 0}
 footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
 
-@media(max-width:520px){nav{gap:4px 12px}nav a:not(.logo){font-size:15px;padding:10px 2px}}
+@media(max-width:520px){nav{gap:10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav a{flex:none}nav a[href="#about"]{display:none}nav a:not(.logo){font-size:15px;padding:10px 2px}}
 @media(max-width:820px){
   .hero,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}
   .tl li{grid-template-columns:minmax(0,1fr)}
@@ -120,6 +125,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
     <a href="#work">Work</a>
     <a href="#about">About</a>
     <a href="#experience">Experience</a>
+    <a href="#certs">Awards</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -130,16 +136,16 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
     <div>
       <p class="hi">Hi, I'm</p>
       <h1>Aishwarya Baliga B</h1>
-      <p class="role"><span>Software engineer</span> building fast, friendly web apps</p>
-      <p class="lead">I like turning messy problems into clean interfaces and reliable systems. Mostly TypeScript and Python, with a soft spot for developer tools, data viz and anything that makes people's day a little easier.</p>
+      <p class="role"><span>AI intern &amp; MCA student</span> building intelligent, full-stack apps</p>
+      <p class="lead">I work across Python, machine learning and full-stack web development, from NLP classifiers to React and Node platforms. I'm currently an AI Intern at KVP Business Solutions and studying for my MCA in Mangaluru.</p>
       <div class="btns">
         <a class="btn" href="#work">See my work</a>
         <a class="btn alt" href="#contact">Get in touch</a>
       </div>
       <div class="social">
-        <a href="https://github.com/">GitHub</a>
-        <a href="https://www.linkedin.com/">LinkedIn</a>
-        <a href="#contact">Resume</a>
+        <a href="https://github.com/ab-304">GitHub</a>
+        <a href="https://www.linkedin.com/in/aishwarya-baliga-b-15b739322">LinkedIn</a>
+        <a href="#contact">Email</a>
       </div>
     </div>
 
@@ -207,13 +213,13 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
       <polygon points="18,8 592,0 584,572 0,580" fill="none" stroke="#f8eefb" stroke-width="5"/>
     </svg>
   </div>
-  <p class="note">Sample content: the intro, about, skills, experience and email are placeholders until you send your real details. The name and projects are real.</p>
+
 </section>
 
 <section class="band work" id="work">
   <div class="wrap">
     <h2>Selected work</h2>
-    <p class="sub">Projects I've designed and built, from machine learning to full-stack web apps, some solo and some with a teammate.</p>
+    <p class="sub">Projects I've built, from machine learning to full-stack web apps, solo and in teams.</p>
     <div class="grid" id="projects"></div>
   </div>
 </section>
@@ -222,13 +228,13 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
   <div class="wrap about">
     <div>
       <h2>About me</h2>
-      <p>I'm a software engineer who enjoys the whole path from idea to deploy: sketching the interface, modelling the data, writing the API and making it fast. I care about readable code, accessible UI and tests that actually catch things.</p>
-      <p>Outside of work I tinker with generative art, contribute to open source when I can, and keep a running list of tiny tools I want to build.</p>
+      <p>I'm an MCA student at St Aloysius (Deemed to be University) – AIMIT Centre in Mangaluru, with a BCA from Canara College. I like building applications that are both intelligent and practical: training and explaining machine learning models in Python, and shipping full-stack web apps with React, Node.js and Flask.</p>
+      <p>Alongside my projects I've interned in cyber security at Thiranex, and I'm now an AI Intern at KVP Business Solutions. I enjoy hackathons and ideathons, and helping run college events as a coordinator and emcee.</p>
     </div>
     <div class="facts">
-      <div class="fact"><b>Full-stack</b><span>Frontend to database</span></div>
-      <div class="fact"><b>Open to work</b><span>Full-time and internships</span></div>
-      <div class="fact"><b>Currently learning</b><span>Rust and WebGPU</span></div>
+      <div class="fact"><b>AI Intern</b><span>KVP Business Solutions, Dec 2026 – Apr 2027</span></div>
+      <div class="fact"><b>8.89 CGPA</b><span>BCA, Canara College</span></div>
+      <div class="fact"><b>Mangaluru</b><span>Karnataka, India</span></div>
     </div>
   </div>
 </section>
@@ -242,22 +248,46 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
 
 <section class="band" id="experience">
   <div class="wrap">
-    <h2>Experience</h2>
+    <h2>Experience &amp; education</h2>
     <ol class="tl" id="timeline"></ol>
+  </div>
+</section>
+
+<section class="band skills" id="certs">
+  <div class="wrap cert">
+    <div>
+      <h2>Certifications</h2>
+      <ul class="list">
+        <li><b>Generative AI, AI for All, Python</b><span>Infosys Springboard</span></li>
+        <li><b>O Level, Python Language (English)</b><span>NIELIT</span></li>
+        <li><b>Fundamentals of Visualization with Tableau; Essential Design Principles for Tableau</b><span>Coursera</span></li>
+        <li><b>Cyber Security; Blockchain and its Application</b><span>SWAYAM</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Achievements</h2>
+      <ul class="list">
+        <li><b>Winner, IT Manager</b><span>National level at Christ University and Nitte University; interclass at Canara College</span></li>
+        <li><b>32-hour hackathon participant</b><span>CodeSprint</span></li>
+        <li><b>Event Coordinator, Ideathon (Innovision 2026)</b><span>St Aloysius (Deemed to be University), Mangaluru</span></li>
+        <li><b>Master of Ceremonies</b><span>Multiple college events and programs</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <section class="band contact dots" id="contact">
   <div class="wrap">
     <div>
-      <h2>Let's build something</h2>
-      <p>Have a role, a project or just want to talk code? My inbox is open and I usually reply within a day.</p>
+      <h2>Let's connect</h2>
+      <p>I'm open to AI/ML and full-stack opportunities, collaborations and hackathon teams. Email me or find me on LinkedIn.</p>
     </div>
     <div class="mail">
-      <code id="email">hello@example.com</code>
+      <code id="email">aishwaryabaliga386@gmail.com</code>
       <div class="btns">
         <button class="btn" id="copy" type="button">Copy email</button>
-        <a class="btn alt" href="mailto:hello@example.com">Open mail app</a>
+        <a class="btn alt" href="mailto:aishwaryabaliga386@gmail.com">Open mail app</a>
+        <a class="btn alt" href="https://www.linkedin.com/in/aishwarya-baliga-b-15b739322">LinkedIn</a>
       </div>
       <p id="copied" aria-live="polite"></p>
     </div>
@@ -273,21 +303,25 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
 <script>
 {
   const projects = [
-    {name:"Phishing Email Detector", color:"#2de2e6", desc:"Classifies emails as phishing or safe with NLP and scikit-learn, trained on about 82,000 real emails. The best model, a Random Forest on TF-IDF plus hand-built features such as link counts and urgency words, catches 98.9% of phishing emails across 16,416 test messages. A Streamlit demo shows the verdict, the confidence and the words behind it.", tags:["Python","scikit-learn","NLP","TF-IDF","Streamlit"], code:"https://github.com/ab-304/phishing-email-detector"},
-    {name:"SkillBridge", color:"#ffd3e7", desc:"Full-stack platform that connects students with startup projects and mentors. Students build profiles and apply to projects, startups post opportunities and pick their teams, and admins oversee users and activity. The backend falls back to an in-memory store when MongoDB isn't available.", tags:["React","Vite","Tailwind CSS","Node.js","Express","MongoDB"], code:"https://github.com/ab-304/SkillBridge"},
-    {name:"FoodConnect", color:"#ff7ab5", team:true, desc:"Surplus food redistribution platform that links event organizers and caterers with verified NGOs and volunteers, so leftover cooked food reaches people instead of the bin. Donors post meals, NGOs accept them, volunteers handle pickup and delivery, and every donation is tracked to handover, with role-based dashboards and admin NGO verification.", tags:["React","Vite","Tailwind CSS","Node.js","Express","MongoDB","JWT"], code:"https://github.com/shif-b317/FoodConnect", demo:"https://foodconnect-inky.vercel.app/"},
-    {name:"Returnity", color:"#f8eefb", team:true, desc:"Lost and found management system where people report items and claim them back safely. Owners prove a claim through private verification markers that are never shown publicly, a rule-based score from 0 to 100 rates each claim, and admins approve or reject it with a full audit log. Passwords are hashed and every query is parameterized.", tags:["Python","Flask","MySQL","Jinja2","JavaScript"], code:"https://github.com/shif-b317/Returnity-Lost_And_Found_website"}
+    {name:"Phishing Email Detector", color:"#2de2e6", desc:"End-to-end NLP classifier trained on about 82,000 emails, with deduplication, a stratified train/test split and a comparison of Naive Bayes, Logistic Regression and Random Forest. Adding engineered features (URL count, IP-based links, urgency words) to TF-IDF raised phishing recall from 94.6% to 98.9% and accuracy to 98.7%. A Streamlit app shows the verdict, a confidence score and the words driving each prediction.", tags:["Python","scikit-learn","NLP","TF-IDF","Streamlit"], code:"https://github.com/ab-304/phishing-email-detector"},
+    {name:"SkillBridge", color:"#ffd3e7", team:true, desc:"Student placement management system with student registration, authentication and profiles, job posting and application tracking, and an admin dashboard for managing students, recruiters and placement records. Built as a team using GitHub branches and pull requests.", tags:["React","Node.js","Express","MongoDB","JavaScript"], code:"https://github.com/ab-304/SkillBridge"},
+    {name:"FoodConnect", color:"#ff7ab5", team:true, desc:"Surplus food redistribution platform built for a Student–Teacher Research Project funded by the Mangalore Jesuit Education Society. It connects event hosts and caterers with verified NGOs and volunteers, with role-based dashboards, donation tracking and volunteer assignment, secured by JWT authentication, bcrypt hashing, NGO verification, email notifications and rate-limited REST APIs.", tags:["React","Node.js","Express","MongoDB","Tailwind CSS","JWT"], code:"https://github.com/shif-b317/FoodConnect", demo:"https://foodconnect-inky.vercel.app/"},
+    {name:"Returnity", color:"#f8eefb", team:true, desc:"Lost and found management system with item reporting, search and filtering, and user authentication. A secure claim process checks ownership through private verification markers and a rule-based score, then routes each claim to an admin review workflow, with item status tracking and evidence handling.", tags:["Python","Flask","MySQL","HTML & CSS","JavaScript"], code:"https://github.com/shif-b317/Returnity-Lost_And_Found_website"}
   ];
   const skills = [
-    {group:"Languages", items:["TypeScript","JavaScript","Python","SQL","Java"]},
-    {group:"Frontend", items:["React","Next.js","HTML & CSS","Tailwind","Accessibility"]},
-    {group:"Backend & data", items:["Node.js","FastAPI","PostgreSQL","Redis","REST & GraphQL"]},
-    {group:"Tools", items:["Git & GitHub","Docker","CI/CD","Linux","Figma"]}
+    {group:"Languages", items:["Python","SQL","C#","JavaScript","PHP"]},
+    {group:"AI / ML", items:["NumPy","Pandas","scikit-learn","NLP","TF-IDF","Streamlit"]},
+    {group:"Web development", items:["HTML","CSS","Tailwind CSS","React.js","ASP.NET","Node.js","Express.js"]},
+    {group:"Databases", items:["MySQL","MongoDB","Firebase"]},
+    {group:"Tools & platforms", items:["Git","GitHub","XAMPP","Android Studio","Visual Studio"]},
+    {group:"Core concepts", items:["OOP","DBMS","REST APIs","CRUD operations"]},
+    {group:"Soft skills", items:["Problem solving","Communication","Team collaboration","Quick learning","Time management"]}
   ];
   const timeline = [
-    {when:"2025 – now", role:"Software Engineer", org:"Company name", desc:"Build and maintain customer-facing features across a React frontend and Node services; lead the move to typed APIs."},
-    {when:"2024", role:"Software Engineering Intern", org:"Company name", desc:"Shipped an internal analytics tool used by the support team and cut page load time on the main dashboard."},
-    {when:"2020 – 2024", role:"B.Tech / B.S. in Computer Science", org:"University name", desc:"Coursework in algorithms, databases, distributed systems and HCI. Led the coding club's hackathon team."}
+    {when:"Dec 2026 – Apr 2027", role:"AI Intern", org:"KVP Business Solutions, Mangaluru", desc:"Full-time AI internship working on real-world business scenarios and the Salesforce ecosystem."},
+    {when:"May – Jun 2026", role:"Cyber Security Intern", org:"Thiranex", desc:"Built a password strength analyzer with live weak, medium and strong ratings and suggestions; a simulated vulnerability scanner that checks HTTPS, open ports and outdated software and gives a security score; and a secure PHP and MySQL login system with bcrypt hashing, session management and prepared statements against SQL injection."},
+    {when:"2025 – 2027", role:"Master of Computer Applications (MCA)", org:"St Aloysius (Deemed to be University) – AIMIT Centre, Mangaluru", desc:"Currently pursuing."},
+    {when:"2022 – 2025", role:"Bachelor of Computer Applications (BCA)", org:"Canara College, Mangaluru", desc:"Graduated with a CGPA of 8.89."}
   ];
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
