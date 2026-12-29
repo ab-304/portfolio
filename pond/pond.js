@@ -14,7 +14,7 @@
     let W = 0, H = 0, S = 1, DPR = 1, t = 0, last = 0, raf = 0;
     let amb = 0, ambTo = 0, causN = 0, floor, cloud, shade, shadeA, causPat, caus, causG, nameC = null, nameY = 0, ov = null, og = null, run = null;
     const fish = [], pads = [], petals = [], ripples = [], food = [];
-    const ptr = { x: -9999, y: -9999 };
+    const ptr = { x: -9999, y: -9999, movedAt: -1e9, fedAt: -1e9 };
 
     // ---- static layers, rebuilt on resize ----
     const layer = () => { const c = document.createElement("canvas"); c.width = W * DPR; c.height = H * DPR; const g = c.getContext("2d"); g.scale(DPR, DPR); return [c, g]; };
@@ -159,7 +159,8 @@
         for (const f of food) { const d = Math.hypot(f.x - this.x, f.y - this.y); if (d < bd) { bd = d; best = f; } }
         if (best) { want = Math.atan2(best.y - this.y, best.x - this.x); speed = 2.1; if (bd < 12 * S) { best.eaten = true; ripples.push({ x: best.x, y: best.y, r: 4 * S, max: 34 * S, v: .9 }); } }
         // swim away from the cursor or finger
-        const pd = Math.hypot(this.x - ptr.x, this.y - ptr.y), scare = 170 * S;
+        const now = performance.now(), live = now - ptr.movedAt < 450 && now - ptr.fedAt > 1200 && !best;
+        const pd = live ? Math.hypot(this.x - ptr.x, this.y - ptr.y) : 1e9, scare = 170 * S;
         if (pd < scare) { want = Math.atan2(this.y - ptr.y, this.x - ptr.x); speed = 2.4 + 2.4 * (1 - pd / scare); this.scared = 40; }
         else if (this.scared > 0) { this.scared -= dt; speed = Math.max(speed, 1.8); }
         // stay in the pond
@@ -396,10 +397,17 @@
         }
         ctx.globalAlpha = 1;
       }
-      for (const f of food) { f.life -= dt; f.y += .05 * dt; ctx.fillStyle = `rgba(120,70,30,${Math.min(1, f.life / 60)})`; ctx.beginPath(); ctx.arc(f.x, f.y, 3.2 * S, 0, TAU); ctx.fill(); }
-      for (let i = food.length - 1; i >= 0; i--) if (food[i].eaten || food[i].life <= 0) food.splice(i, 1);
       for (const k of fish) { if (!reduce) k.update(dt); k.shadow(ctx); }
       for (const k of fish) k.draw(ctx);
+      // food pellets float on the surface, above the fish
+      for (const f of food) {
+        f.life -= dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= .98; f.vy *= .98;
+        const a = Math.min(1, f.life / 60), r = 3.4 * S;
+        ctx.fillStyle = `rgba(4,20,22,${.25 * a})`; ctx.beginPath(); ctx.arc(f.x + 2 * S, f.y + 3 * S, r, 0, TAU); ctx.fill();
+        ctx.fillStyle = `rgba(150,92,40,${a})`; ctx.beginPath(); ctx.arc(f.x, f.y, r, 0, TAU); ctx.fill();
+        ctx.fillStyle = `rgba(235,190,120,${.8 * a})`; ctx.beginPath(); ctx.arc(f.x - r * .3, f.y - r * .3, r * .4, 0, TAU); ctx.fill();
+      }
+      for (let i = food.length - 1; i >= 0; i--) if (food[i].eaten || food[i].life <= 0) food.splice(i, 1);
       // sky reflected on the surface
       ctx.globalAlpha = .13 - .06 * amb;
       const cx = (t * .15 * S) % W;
@@ -449,15 +457,20 @@
     document.fonts?.ready.then(() => { makeName(); if (reduce) frame(performance.now()); });
 
     // tap the water: ripples and food; moving across it leaves small ripples
-    const onWater = e => !e.target.closest("a,button,header,footer,.tile,.panel,input,dialog");
+    // anywhere that isn't a link, button, card or text counts as water
+    const onWater = e => !e.target.closest("a,button,input,dialog,.tile,.dots,.stand,h1,h2,h3,p,li,figcaption");
     addEventListener("pointerdown", e => {
       if (reduce || !onWater(e)) return;
+      ptr.fedAt = performance.now();
       ripples.push({ x: e.clientX, y: e.clientY, r: 4 * S, max: 110 * S, v: 1.6 });
-      for (let i = 0; i < 3; i++) food.push({ x: e.clientX + rnd(-18, 18) * S, y: e.clientY + rnd(-18, 18) * S, life: 600 });
-      if (food.length > 24) food.splice(0, food.length - 24);
+      for (let i = 0; i < 6; i++) { const a = rnd(0, TAU), v = rnd(.2, .9); food.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 900 }); }
+      if (food.length > 36) food.splice(0, food.length - 36);
     });
-    addEventListener("pointermove", e => { ptr.x = e.clientX; ptr.y = e.clientY; });
-    addEventListener("pointerdown", e => { ptr.x = e.clientX; ptr.y = e.clientY; });
+    addEventListener("pointermove", e => {
+      if (Math.hypot(e.clientX - ptr.x, e.clientY - ptr.y) > 3) ptr.movedAt = performance.now();
+      ptr.x = e.clientX; ptr.y = e.clientY;
+    });
+    addEventListener("pointerdown", e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.movedAt = performance.now(); });
     document.documentElement.addEventListener("pointerleave", () => { ptr.x = ptr.y = -9999; });
     addEventListener("pointerup", e => { if (e.pointerType !== "mouse") ptr.x = ptr.y = -9999; });
     let lx = 0, ly = 0, lt = 0;
