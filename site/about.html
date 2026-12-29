@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Aishwarya Baliga B</title>
+<meta name="claude:search" content="The about page of a developer portfolio: a short bio with a portrait, key facts and the full toolkit of languages, machine learning, web, database and tools skills. Black and red tiles.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header></header>
+<main class="wrap">
+  <div class="head">
+    <h1>About me</h1>
+    <p>An MCA student and AI intern from Mangaluru who likes building things that are both intelligent and practical.</p>
+  </div>
+  <section class="about">
+    <div class="tile bio" style="--n:0">
+      <p>I'm studying for my Master of Computer Applications at St Aloysius (Deemed to be University) – AIMIT Centre in Mangaluru, after a BCA from Canara College, where I graduated with a CGPA of 8.89.</p>
+      <p>I enjoy the whole journey of a project: cleaning data and training machine learning models in Python, then turning them into real apps with React, Node.js and Flask that people can use. My phishing detector, for example, catches 98.9% of phishing emails and explains each verdict.</p>
+      <p>Right now I'm an AI Intern at KVP Business Solutions, working on real-world business scenarios and the Salesforce ecosystem. Before that I interned in cyber security at Thiranex.</p>
+      <p>Outside the code I love hackathons and ideathons, and helping run college events as a coordinator and Master of Ceremonies.</p>
+      <div class="row" style="margin-top:24px"><a class="btn solid" href="projects.html">See my projects</a><a class="btn" href="contact.html">Get in touch</a></div>
+    </div>
+    <div class="facts">
+      <div class="tile portrait" style="--n:1;min-height:360px">
+        <img src="photo.webp" width="760" height="1118" alt="Portrait of Aishwarya Baliga B">
+      </div>
+      <div class="tile" style="--n:2"><b>AI Intern</b><span>KVP Business Solutions, Dec 2026 – Apr 2027</span></div>
+      <div class="tile" style="--n:3"><b>8.89 CGPA</b><span>BCA, Canara College</span></div>
+    </div>
+  </section>
+  <section id="toolkit">
+    <div class="sec-title"><h2>Toolkit</h2></div>
+    <div class="sk" id="skills"></div>
+  </section>
+</main>
+<footer></footer>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script>
+{
+  document.getElementById("skills").innerHTML = window.SITE.skills.map((g, i) => `<div class="tile" style="--n:${i + 3}"><h3>${esc(g.group)}</h3>${tags(g.items)}</div>`).join("");
+}
+</script>
+</body>
+</html>

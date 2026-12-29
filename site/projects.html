@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Aishwarya Baliga B</title>
+<meta name="claude:search" content="The projects page of a developer portfolio: cards for each machine learning and full-stack project that open a detail page. Black and red tiles.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header></header>
+<main class="wrap">
+  <div class="head">
+    <h1>Projects</h1>
+    <p>Machine learning and full-stack web apps, built solo and with my team. Open any project for what it does, how it was built and the code.</p>
+  </div>
+  <section class="pgrid" id="grid"></section>
+</main>
+<footer></footer>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script>
+{
+  document.getElementById("grid").innerHTML = window.SITE.projects.map((p, i) => `
+    <a class="tile pcard" href="project.html#${p.id}" style="--n:${i}">${cover(p, i)}
+      <div class="pbody"><h3>${esc(p.name)}</h3><p>${esc(p.short)}</p>${tags(p.tags)}</div></a>`).join("");
+}
+</script>
+</body>
+</html>
