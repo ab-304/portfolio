@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project · Aishwarya Baliga B</title>
+<meta name="claude:search" content="A project detail page in a developer portfolio: overview, key results, what was built, tech stack, code and demo links, and links to the previous and next project. Frosted water-blue panels over a softly animated koi pond.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="pond" aria-hidden="true"></canvas>
+<header></header>
+<main class="wrap" id="main"></main>
+<footer></footer>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script>window.POND = { ambient: true, fish: 6 };</script>
+<script src="pond.js"></script>
+<script>
+{
+  const S = window.SITE, list = S.projects, main = document.getElementById("main");
+  const render = () => {
+    const i = Math.max(0, list.findIndex(p => p.id === location.hash.slice(1)));
+    const p = list[i], prev = list[(i + list.length - 1) % list.length], next = list[(i + 1) % list.length];
+    document.title = `${p.name} · Aishwarya Baliga B`;
+    main.innerHTML = `
+      <div class="head" style="padding-bottom:24px">
+        <a class="crumb" href="projects.html">← All projects</a>
+        <h1>${esc(p.name)}</h1>
+        <p>${esc(p.short)}</p>
+      </div>
+      <div class="phead">
+        <div class="tile" style="--n:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+          <div><span class="kicker">${p.team ? "Team project" : "Solo project"}</span><p style="font-size:18px;color:#ddd5d7">${esc(p.overview)}</p></div>
+          <div class="row"><a class="btn solid" href="${esc(p.code)}">View code on GitHub</a>${p.demo ? `<a class="btn" href="${esc(p.demo)}">Live demo</a>` : ""}</div>
+        </div>
+        <div style="--n:1">${cover(p, i)}</div>
+      </div>
+      <div class="stats">${p.stats.map(([b, s], k) => `<div class="tile" style="--n:${k + 2}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("")}</div>
+      <div class="cols">
+        <div class="tile" style="--n:4"><h2>What I built</h2><ul class="points">${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+        <div class="tile side" style="--n:5"><div><h3>Tech stack</h3>${tags(p.tags)}</div>
+          <div><h3>Links</h3><div class="row"><a class="more" href="${esc(p.code)}">GitHub repository →</a>${p.demo ? `<a class="more" href="${esc(p.demo)}">Live site →</a>` : ""}</div></div></div>
+      </div>
+      <section class="pnav">
+        <a class="tile" href="project.html#${prev.id}" style="--n:6"><span>← Previous project</span><b>${esc(prev.name)}</b></a>
+        <a class="tile next" href="project.html#${next.id}" style="--n:7"><span>Next project →</span><b>${esc(next.name)}</b></a>
+      </section>`;
+    scrollTo(0, 0);
+  };
+  addEventListener("hashchange", render);
+  render();
+}
+</script>
+</body>
+</html>

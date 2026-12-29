@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experience · Aishwarya Baliga B</title>
+<meta name="claude:search" content="The experience page of a developer portfolio: internships and education as a timeline of tiles, then achievements and certifications. Frosted water-blue panels over a softly animated koi pond.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="pond" aria-hidden="true"></canvas>
+<header></header>
+<main class="wrap">
+  <div class="head">
+    <h1>Experience</h1>
+    <p>Internships, education, and the awards and certifications along the way.</p>
+  </div>
+  <section><ol class="tl" id="timeline"></ol></section>
+  <section>
+    <div class="sec-title"><h2>Awards and certifications</h2></div>
+    <div class="aw">
+      <div class="tile win" style="--n:5"><span class="kicker">Achievements</span><ul class="list" id="ach"></ul></div>
+      <div class="tile" style="--n:6"><span class="kicker">Certifications</span><ul class="list" id="cert"></ul></div>
+    </div>
+  </section>
+</main>
+<footer></footer>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script>window.POND = { ambient: true, fish: 6 };</script>
+<script src="pond.js"></script>
+<script>
+{
+  const S = window.SITE, $ = id => document.getElementById(id);
+  $("timeline").innerHTML = S.timeline.map((t, i) => `<li class="tile" style="--n:${i}">
+    <div class="when">${esc(t.when)}<span class="kind">${esc(t.kind)}</span></div>
+    <div><h3>${esc(t.role)}</h3><p class="org">${esc(t.org)}</p><p>${esc(t.desc)}</p></div></li>`).join("");
+  const li = ([b, s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`;
+  $("ach").innerHTML = S.achievements.map(li).join("");
+  $("cert").innerHTML = S.certifications.map(li).join("");
+}
+</script>
+</body>
+</html>
