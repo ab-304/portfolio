@@ -94,20 +94,28 @@
     };
     const makeName = () => {
       if (!opt.name) return;
-      const fs = Math.min(W * .19, H * .25, 240);
-      nameY = H * .47;
-      const f = `600 ${fs}px "Cormorant Garamond", Georgia, serif`;
-      const m = document.createElement("canvas").getContext("2d"); m.font = f;
-      const w = m.measureText(opt.name).width + fs * .4, h = fs * 1.3;
+      // the full name on one line when it fits big enough, otherwise first name over surname
+      const m = document.createElement("canvas").getContext("2d"), face = `"Cormorant Garamond", Georgia, serif`;
+      m.font = `600 100px ${face}`;
+      const parts = opt.name.split(" "), first = parts[0], rest = parts.slice(1).join(" ");
+      const wide = m.measureText(opt.name).width / 100, w1 = Math.max(...[first, rest].filter(Boolean).map(s => m.measureText(s).width)) / 100;
+      const one = Math.min(W * .84 / wide, H * .25, 240), two = Math.min(W * .88 / w1, H * .17, 200);
+      const lines = !rest || one >= two * .78 ? [opt.name] : [first, rest];
+      const fs = lines.length === 1 ? one : two, lh = fs * .92;
+      nameY = H * (lines.length === 1 ? .47 : .44);
+      const f = `600 ${fs}px ${face}`;
+      m.font = f;
+      const w = Math.max(...lines.map(s => m.measureText(s).width)) + fs * .4, h = fs * 1.3 + lh * (lines.length - 1);
       nameC = document.createElement("canvas"); nameC.width = w * DPR; nameC.height = h * DPR;
       const g = nameC.getContext("2d"); g.scale(DPR, DPR);
       g.font = f; g.textAlign = "center"; g.textBaseline = "middle";
-      const gr = g.createLinearGradient(0, h * .2, 0, h * .85);
+      const gr = g.createLinearGradient(0, fs * .26, 0, h - fs * .2);
       gr.addColorStop(0, "#fffaf0"); gr.addColorStop(1, "#f3cf8e");
       g.shadowColor = "rgba(6,40,60,.45)"; g.shadowBlur = fs * .06; g.shadowOffsetY = fs * .03;
-      g.fillStyle = gr; g.fillText(opt.name, w / 2, h / 2);
+      g.fillStyle = gr;
+      lines.forEach((s, i) => g.fillText(s, w / 2, fs * .65 + i * lh));
       nameC.w = w; nameC.h = h;
-      opt.onLayout?.(nameY, fs);
+      opt.onLayout?.(nameY, fs, fs * .5 + lh * (lines.length - 1) / 2);
     };
 
     // ---- koi ----
@@ -298,6 +306,7 @@
         const r = rnd(34, 70) * S, x = rnd(-r * .3, W + r * .3), y = rnd(-r * .3, H + r * .3);
         const cx = (x - W / 2) / (W * .36), cy = (y - H * .47) / (H * .3);
         if (cx * cx + cy * cy < 1) continue; // keep the middle clear for the name
+        if (nameC && Math.abs(x - W / 2) < nameC.w / 2 + r * .5 && Math.abs(y - nameY) < nameC.h / 2 + r * .5) continue;
         if (pads.some(p => Math.hypot(p.x - x, p.y - y) < (p.r + r) * 1.05)) continue;
         const flower = Math.random() < .4; pads.push({ x, y, r, rot: rnd(0, TAU), spin: rnd(-.0004, .0004), bob: rnd(0, TAU), flower, spr: makePad(r, flower) });
       }
@@ -460,7 +469,7 @@
     fish.sort((a, b) => b.depth - a.depth); // deepest first, so shallow koi pass over them
     for (let i = 0; i < 400 && !reduce; i++) fish.forEach(k => k.update(1)); // let them settle into a natural spread
     addEventListener("resize", resize);
-    document.fonts?.ready.then(() => { makeName(); if (reduce) frame(performance.now()); });
+    document.fonts?.ready.then(() => { makeName(); placePads(); if (reduce) frame(performance.now()); });
 
     // tap the water: ripples and food; moving across it leaves small ripples
     // anywhere that isn't a link, button or card counts as water (food dropped under a card would be hidden)

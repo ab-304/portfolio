@@ -202,8 +202,8 @@ body.home header{position:fixed;left:0;right:0;background:linear-gradient(rgba(6
 .hero-pond{position:fixed;inset:0;pointer-events:none;color:#fbf7ee;text-align:center}
 .hero-pond a{pointer-events:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.hello{position:absolute;left:0;right:0;top:calc(var(--ny,47vh) - var(--fs,160px)*.72);font:500 italic clamp(20px,2.4vw,32px) "Cormorant Garamond",Georgia,serif;text-shadow:0 2px 12px rgba(4,30,50,.6)}
-.under{position:absolute;left:0;right:0;top:calc(var(--ny,47vh) + var(--fs,160px)*.5);display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 20px}
+.hello{position:absolute;left:0;right:0;top:calc(var(--ny,47vh) - var(--nh,80px) - var(--fs,160px)*.24);font:500 italic clamp(20px,2.4vw,32px) "Cormorant Garamond",Georgia,serif;text-shadow:0 2px 12px rgba(4,30,50,.6)}
+.under{position:absolute;left:0;right:0;top:calc(var(--ny,47vh) + var(--nh,80px) + var(--fs,160px)*.14);display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 20px}
 .tagline{max-width:46ch;font-size:clamp(15px,1.3vw,18px);font-weight:500;text-shadow:0 2px 14px rgba(4,30,50,.8);color:#eef6f8}
 .under .row{justify-content:center}
 .hint{position:absolute;left:0;right:0;bottom:22px;font-size:14px;color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(4,30,50,.8)}
@@ -274,6 +274,3 @@ body.deck{overflow:hidden;height:100svh}
 .dots span{position:absolute;right:30px;top:50%;transform:translate(6px,-50%);opacity:0;padding:4px 10px;border-radius:99px;background:rgba(6,34,54,.85);border:1px solid rgba(255,255,255,.2);font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .2s,transform .2s}
 .dots a:hover span,.dots a:focus-visible span{opacity:1;transform:translate(0,-50%)}
 @media(max-width:700px){.dots{right:4px}.dots a{width:18px;height:18px}.dots a::before{inset:5px}}
-
-/* the rest of her name, under the big "Aishwarya" */
-.tagline .surname { font-weight: 700; color: #fbefd8; letter-spacing: .02em; }
