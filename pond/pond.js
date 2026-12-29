@@ -457,8 +457,8 @@
     document.fonts?.ready.then(() => { makeName(); if (reduce) frame(performance.now()); });
 
     // tap the water: ripples and food; moving across it leaves small ripples
-    // anywhere that isn't a link, button, card or text counts as water
-    const onWater = e => !e.target.closest("a,button,input,dialog,.tile,.dots,.stand,h1,h2,h3,p,li,figcaption");
+    // anywhere that isn't a link, button or card counts as water (food dropped under a card would be hidden)
+    const onWater = e => !e.target.closest("a,button,input,select,textarea,dialog,.tile,.dots,.nametag");
     addEventListener("pointerdown", e => {
       if (reduce || !onWater(e)) return;
       ptr.fedAt = performance.now();
