@@ -152,7 +152,7 @@
         this.sp = this.p.map(() => ({ x: 0, y: 0, a: 0, w: 0 }));
       }
       update(dt) {
-        this.turn += rnd(-.05, .05); this.turn *= .97;
+        this.turn += rnd(-.03, .03); this.turn *= .97;
         let want = this.a + this.turn * 2, speed = this.base;
         // food pulls nearby fish
         let best = null, bd = Math.hypot(W, H);
@@ -167,7 +167,9 @@
         const m = 70 * S;
         if (this.x < m || this.x > W - m || this.y < m || this.y > H - m) want = Math.atan2(H / 2 - this.y, W / 2 - this.x);
         let da = ((want - this.a + Math.PI) % TAU + TAU) % TAU - Math.PI;
-        const turnRate = pd < scare ? .14 : best && this.hungry ? .12 : .05;
+        // turning circle scales with speed and size: wide when cruising, tighter when startled or feeding
+        const sharp = pd < scare || (best && this.hungry);
+        const turnRate = Math.min(.1, Math.max(.012, this.v * S / (this.len * (sharp ? .4 : 1))));
         this.a += Math.max(-turnRate, Math.min(turnRate, da)) * dt;
         this.v += (speed - this.v) * .03 * dt;
         this.wob += dt * (.1 + this.v * .09);
@@ -176,10 +178,14 @@
         this.follow();
       }
       follow() {
-        this.p[0].x = this.x; this.p[0].y = this.y;
+        const P = this.p, max = .15;
+        P[0].x = this.x; P[0].y = this.y;
+        let prev = this.a + Math.PI; // pointing back along the body
         for (let i = 1; i < this.n; i++) {
-          const a = this.p[i - 1], b = this.p[i], d = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-          b.x = a.x + (b.x - a.x) / d * this.seg; b.y = a.y + (b.y - a.y) / d * this.seg;
+          const a = P[i - 1], b = P[i];
+          let an = Math.atan2(b.y - a.y, b.x - a.x), d = ((an - prev + Math.PI) % TAU + TAU) % TAU - Math.PI;
+          if (d > max) an = prev + max; else if (d < -max) an = prev - max;
+          b.x = a.x + Math.cos(an) * this.seg; b.y = a.y + Math.sin(an) * this.seg; prev = an;
         }
       }
       place(x, y, a, len) {
@@ -193,7 +199,7 @@
           const a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)], an = Math.atan2(a.y - b.y, a.x - b.x);
           const u = i / (n - 1), sway = Math.sin(this.wob - i * .55) * L * .035 * u * u;
           sp[i].x = P[i].x - Math.sin(an) * sway; sp[i].y = P[i].y + Math.cos(an) * sway; sp[i].a = an;
-          sp[i].w = L * .165 * (u < .32 ? .66 + .34 * Math.sin(u / .32 * Math.PI / 2) : .13 + .87 * Math.cos((u - .32) / .68 * Math.PI / 2) ** 1.15);
+          sp[i].w = L * .15 * (u < .32 ? .66 + .34 * Math.sin(u / .32 * Math.PI / 2) : .13 + .87 * Math.cos((u - .32) / .68 * Math.PI / 2) ** 1.15);
         }
         return sp;
       }
@@ -274,7 +280,7 @@
         // eyes and the little barbels by the mouth
         const h = sp[0], er = Math.max(1.3 * S, L * .017);
         for (const side of [1, -1]) {
-          const ea = h.a + side * 1.05, ex = h.x + Math.cos(ea) * h.w * .82 + Math.cos(h.a) * L * .02, ey = h.y + Math.sin(ea) * h.w * .82 + Math.sin(h.a) * L * .02;
+          const ea = h.a + side * 1.25, ex = h.x + Math.cos(ea) * h.w * .62 + Math.cos(h.a) * L * .03, ey = h.y + Math.sin(ea) * h.w * .62 + Math.sin(h.a) * L * .03;
           g.fillStyle = "#101014"; g.beginPath(); g.arc(ex, ey, er, 0, TAU); g.fill();
           if (detail) { g.fillStyle = "rgba(255,255,255,.7)"; g.beginPath(); g.arc(ex - er * .3, ey - er * .3, er * .35, 0, TAU); g.fill(); }
           // (no whiskers: from above at this size they read as stray marks)
