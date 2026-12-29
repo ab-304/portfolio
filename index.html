@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Developer portfolio</title>
+<title>Aishwarya Baliga B portfolio</title>
 <meta name="claude:search" content="A personal portfolio website for a software engineer, with an intro, featured projects, skills, experience timeline and contact section. Dark comic-book look with hot magenta and cyan, halftone dots, speed lines and an illustrated terminal over a night skyline. Also known as a dev portfolio, personal site or resume website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#120b1c;--panel:#1c1029;--ink:#f8eefb;--mute:#c4b1d2;--mag:#ff2e88;--mag2:#c2156a;--cy:#2de2e6;--dark:#120b1c}
+:root{--berry:#3b1236;--bg:#120b1c;--panel:#1c1029;--ink:#f8eefb;--mute:#c4b1d2;--mag:#ff2e88;--mag2:#c2156a;--cy:#2de2e6;--dark:#120b1c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Space Grotesk",system-ui,sans-serif;overflow-x:clip;color-scheme:dark}
@@ -49,12 +49,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cy);outline-offset:
 .note{max-width:1240px;margin:28px auto 0;font-size:14px;color:var(--mute)}
 
 /* projects */
-.work{background:var(--mag);color:var(--dark)}
-.work h2{color:var(--dark)}
+.work{background:var(--berry);color:var(--ink);background-image:radial-gradient(rgba(255,46,136,.16) 1.3px,transparent 1.8px);background-size:9px 9px}
+.work h2{color:var(--ink)}
+.work .sub{color:#e9cfe2}
 .sub{max-width:60ch;margin:12px 0 36px;font-size:18px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 @media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--bg);color:var(--ink);box-shadow:8px 8px 0 var(--dark);display:flex;flex-direction:column}
+.card{background:var(--bg);color:var(--ink);box-shadow:8px 8px 0 #d63f86;display:flex;flex-direction:column}
 .cover{height:150px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:16px 18px}
 .cover b{font:400 clamp(26px,3vw,34px)/1 Bungee,sans-serif;color:var(--dark);position:relative}
 .cover i{position:absolute;inset:0;background-image:radial-gradient(rgba(18,11,28,.32) 1.4px,transparent 2px);background-size:9px 9px;-webkit-mask-image:linear-gradient(120deg,transparent 20%,#000 90%);mask-image:linear-gradient(120deg,transparent 20%,#000 90%)}
@@ -115,7 +116,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
 <body>
 <header>
   <nav aria-label="Main">
-    <a class="logo" href="#top">AR</a>
+    <a class="logo" href="#top">AB</a>
     <a href="#work">Work</a>
     <a href="#about">About</a>
     <a href="#experience">Experience</a>
@@ -128,7 +129,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
   <div class="hero">
     <div>
       <p class="hi">Hi, I'm</p>
-      <h1>Alex Rivera</h1>
+      <h1>Aishwarya Baliga B</h1>
       <p class="role"><span>Software engineer</span> building fast, friendly web apps</p>
       <p class="lead">I like turning messy problems into clean interfaces and reliable systems. Mostly TypeScript and Python, with a soft spot for developer tools, data viz and anything that makes people's day a little easier.</p>
       <div class="btns">
@@ -144,7 +145,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
 
     <svg class="art" viewBox="0 0 600 580" role="img" aria-label="Comic-style illustration of a code terminal floating over a night city skyline, with halftone dots and speed lines">
       <defs>
-        <pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.3" fill="#a80f5a"/></pattern>
+        <pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.3" fill="#8e1a52"/></pattern>
         <pattern id="htc" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#2de2e6"/></pattern>
         <pattern id="win" width="16" height="20" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="6" height="8" fill="#2de2e6" opacity=".75"/></pattern>
         <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
@@ -153,13 +154,13 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
         <clipPath id="moon"><circle cx="440" cy="150" r="96"/></clipPath>
       </defs>
       <g clip-path="url(#panel)">
-        <rect width="600" height="580" fill="#ff2e88"/>
+        <rect width="600" height="580" fill="#c93a7c"/>
         <rect width="600" height="580" fill="url(#ht)" mask="url(#fm)"/>
         <g id="speed" stroke="#fff" stroke-linecap="round"></g>
         <circle cx="440" cy="150" r="96" fill="#ffd3e7"/>
         <g clip-path="url(#moon)"><circle cx="400" cy="190" r="96" fill="url(#ht)" opacity=".55"/><circle cx="470" cy="118" r="26" fill="#fff" opacity=".6"/></g>
         <!-- far skyline -->
-        <g fill="#d41f72">
+        <g fill="#a52a66">
           <rect x="0" y="360" width="70" height="220"/><rect x="62" y="320" width="54" height="260"/><rect x="110" y="380" width="80" height="200"/>
           <rect x="300" y="340" width="60" height="240"/><rect x="352" y="300" width="46" height="280"/><rect x="392" y="370" width="90" height="210"/><rect x="476" y="330" width="60" height="250"/><rect x="530" y="390" width="70" height="190"/>
         </g>
@@ -206,10 +207,10 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
       <polygon points="18,8 592,0 584,572 0,580" fill="none" stroke="#f8eefb" stroke-width="5"/>
     </svg>
   </div>
-  <p class="note">Sample content: the name, intro, about, skills and experience are placeholders until you send your real details. The projects are real.</p>
+  <p class="note">Sample content: the intro, about, skills, experience and email are placeholders until you send your real details. The name and projects are real.</p>
 </section>
 
-<section class="band work dots" id="work">
+<section class="band work" id="work">
   <div class="wrap">
     <h2>Selected work</h2>
     <p class="sub">Projects I've designed and built, from machine learning to full-stack web apps, some solo and some with a teammate.</p>
@@ -265,7 +266,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;
 </main>
 
 <footer>
-  <span>© <span id="yr">2026</span> Alex Rivera</span>
+  <span>© <span id="yr">2026</span> Aishwarya Baliga B</span>
   <span>Built by hand with HTML and CSS</span>
 </footer>
 
