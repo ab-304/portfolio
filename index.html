@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aishwarya Baliga B portfolio</title>
-<meta name="claude:search" content="A cinematic personal portfolio for a developer in black and red: a loading counter, a hero with a giant italic name behind a cut-out portrait photo lit by a red light column and glowing ring, and full-screen scenes for about, selected work, experience, toolkit, awards and contact that change with a red light sweep. Ends with a figure walking into a glowing red doorway as Let's build types out. Also known as a dev portfolio, personal site or resume website.">
+<meta name="claude:search" content="A cinematic space sci-fi personal portfolio for a developer in black and red: a drifting starfield behind every scene, a hyperspace jump when moving between scenes, a hero with a giant chrome name behind a cut-out portrait lit by a red energy beam and targeting ring, and scenes for about, selected work, experience, toolkit, awards and contact, ending at a glowing hangar door as Let's build types out. Also known as a dev portfolio, personal site or resume website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#070609;--bg2:#0e0b0d;--ink:#f4f0f0;--mute:#a59ca0;--red:#e5231b;--red2:#ff4a3a;--deep:#3a0805;--line:rgba(244,240,240,.14)}
 *{box-sizing:border-box;min-width:0}
@@ -19,7 +19,7 @@ h1,h2,h3{margin:0;font-weight:800;line-height:1.02}
 button{font:inherit;color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
 .red{color:var(--red2)}
-.eyebrow{font-size:14px;font-weight:600;color:var(--red2);margin:0 0 14px;display:flex;gap:10px;align-items:center}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red2);margin:0 0 14px;display:flex;gap:10px;align-items:center}
 .eyebrow::before{content:"";width:28px;height:2px;background:var(--red)}
 .huge{font-style:italic;font-weight:900;font-stretch:112%;letter-spacing:-.01em;line-height:.92}
 
@@ -35,7 +35,8 @@ nav a.on{box-shadow:inset 0 -2px 0 var(--red)}
 .talk:hover{border-color:var(--red);background:var(--red)}
 
 /* scenes */
-.scene{position:relative;overflow:hidden;background:var(--bg)}
+.scene{position:relative;z-index:1;overflow:hidden;background:transparent}
+#stars{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;display:block}
 .inner{position:relative;z-index:5;height:100%;overflow:auto;padding:104px max(5vw,16px) 96px;scrollbar-width:thin}
 .wrap{max-width:1280px;margin:0 auto}
 .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 55% at 50% 30%,rgba(229,35,27,.22),transparent 70%)}
@@ -52,6 +53,14 @@ html:not(.deck) .scene{min-height:100svh}
 .col{position:absolute;left:50%;top:0;width:min(17vw,30vh);height:63%;transform:translateX(-50%);background:linear-gradient(#ff3b2c,#c3140c 55%,rgba(120,10,6,0));box-shadow:0 0 140px 30px rgba(229,35,27,.28)}
 .ring{position:absolute;left:50%;top:31%;width:min(36vw,58vh);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:1.5px solid rgba(255,74,58,.75);box-shadow:0 0 30px rgba(229,35,27,.45),inset 0 0 30px rgba(229,35,27,.3)}
 .ring::after{content:"";position:absolute;inset:-14%;border-radius:50%;border:1px dashed rgba(255,74,58,.25)}
+.ring::before{content:"";position:absolute;inset:-6%;border-radius:50%;background:repeating-conic-gradient(rgba(255,90,70,.7) 0 .5deg,transparent .5deg 7.5deg);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px))}
+.col{opacity:.55}
+.blade{position:absolute;left:50%;top:0;width:min(1vw,13px);height:60%;transform:translateX(-50%);transform-origin:top;border-radius:0 0 99px 99px;background:linear-gradient(90deg,#ff5a46,#fff 30%,#fff 70%,#ff5a46);box-shadow:0 0 10px 3px #ff2a1c,0 0 40px 12px rgba(229,35,27,.75),0 0 150px 46px rgba(229,35,27,.35)}
+.hud{position:absolute;font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;color:rgba(255,120,100,.85);white-space:nowrap}
+.hud::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;background:var(--red2);vertical-align:1px}
+.h1{left:-8%;top:8%;transform:translateX(-100%)}.h2{right:-8%;top:20%;transform:translateX(100%)}
+.planet{position:absolute;z-index:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 25%,#2b0e0b,#0a0607 55%,#050304);box-shadow:inset 10px 14px 40px rgba(255,74,58,.35),0 0 90px 10px rgba(229,35,27,.28)}
+.planet::after{content:"";position:absolute;inset:-18% -38%;border-radius:50%;border:2px solid rgba(255,90,70,.25);transform:rotate(-14deg) scaleY(.22)}
 .name{position:absolute;left:0;right:0;top:15%;z-index:3;text-align:center;white-space:nowrap;font-size:min(13vw,25vh)}
 .name span{display:inline-block;background:linear-gradient(180deg,#fff 0%,#dcd6d6 45%,#6b6365 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .02em}
 .fig{position:absolute;left:50%;bottom:0;z-index:4;height:76%;transform:translateX(-50%)}
@@ -150,12 +159,12 @@ html:not(.deck) .scene{min-height:100svh}
 .count{font:italic 800 15px Archivo,sans-serif;color:var(--mute);min-width:64px;text-align:center}
 .count b{color:var(--ink);font-size:20px}
 html:not(.deck) .ctl{display:none}
-#beam{position:fixed;top:0;bottom:0;left:30vw;width:40vw;z-index:15;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(229,35,27,.12) 25%,#e5231b 47%,#ffb0a4 50%,#e5231b 53%,rgba(229,35,27,.12) 75%,transparent)}
 
 /* loader */
 #loader{position:fixed;inset:0;z-index:40;background:#050405;display:grid;place-items:center;transition:opacity .5s}
 #loader.done{opacity:0;pointer-events:none}
 .ld{display:grid;justify-items:center;gap:14px}
+.ldl{font:500 11px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .ld small{font:italic 900 22px Archivo,sans-serif;font-stretch:125%;color:transparent;-webkit-text-stroke:1px rgba(244,240,240,.25)}
 #pct{font:italic 800 64px/1 Archivo,sans-serif}
 .bar{width:220px;height:3px;background:rgba(244,240,240,.15)}
@@ -180,7 +189,7 @@ dialog::backdrop{background:rgba(5,4,5,.8)}
   #intro{min-height:0;padding:16px 16px 48px;display:flex;flex-direction:column}
   #intro .inner{display:flex;flex-direction:column;padding-top:28px}
   .col,.ring,.name,.fig,.hero-l,.hero-r,.stats{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;width:auto}
-  .col,.ring{display:none}
+  .col,.ring,.blade,.planet{display:none}
   .name{font-size:13vw;order:1;margin-bottom:-6vw;z-index:3}
   .fig{order:2;height:auto;align-self:center;width:min(78vw,380px);background:radial-gradient(50% 45% at 50% 40%,rgba(229,35,27,.45),transparent 70%)}
   .fig svg,.fig img{width:100%;height:auto}
@@ -199,6 +208,8 @@ dialog::backdrop{background:rgba(5,4,5,.8)}
   .deck .scene.on .name span{animation:letter 1s calc(.25s + var(--i)*.06s) cubic-bezier(.2,.8,.2,1) both}
   .deck .scene.on .fig{animation:figIn 1.1s .15s cubic-bezier(.2,.8,.2,1) both}
   .ring{animation:pulse 4s ease-in-out infinite}
+  .deck .scene.on .blade{animation:ignite .7s .35s cubic-bezier(.3,.9,.3,1) both,hum 2.2s 1.1s ease-in-out infinite}
+  .hud{animation:blink2 3s steps(1) infinite}.h2{animation-delay:-1s}
   .ring::after{animation:spin 40s linear infinite}
   .deck .scene.on .lets span{animation:type 0s calc(.5s + var(--i)*.11s) both}
   .deck .scene.on .walker{animation:walk 2.4s .2s cubic-bezier(.3,.6,.3,1) both}
@@ -213,14 +224,17 @@ dialog::backdrop{background:rgba(5,4,5,.8)}
 @keyframes type{from{opacity:0}to{opacity:1}}
 @keyframes walk{from{transform:translateX(-50%) translateY(14%) scale(1.5);opacity:.4}}
 @keyframes blink{50%{opacity:0}}
+@keyframes ignite{from{transform:translateX(-50%) scaleY(0)}}
+@keyframes hum{50%{opacity:.86}}
+@keyframes blink2{0%,100%{opacity:1}92%{opacity:.3}}
 @keyframes flicker{0%,100%{opacity:1}46%{opacity:1}48%{opacity:.82}50%{opacity:1}}
 </style>
 </head>
 <body>
 <div id="loader" aria-hidden="true">
-  <div class="ld"><small>PORTFOLIO</small><div id="pct">0%</div><div class="bar"><i id="barI"></i></div></div>
+  <div class="ld"><small>PORTFOLIO</small><span class="ldl">Preparing jump to lightspeed</span><div id="pct">0%</div><div class="bar"><i id="barI"></i></div></div>
 </div>
-<div id="beam" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
 
 <header>
   <a class="logo" href="#intro">AB<i>.</i></a>
@@ -239,7 +253,8 @@ dialog::backdrop{background:rgba(5,4,5,.8)}
 <section class="scene" id="intro" data-label="Intro">
   <div class="glow"></div>
   <div class="col" aria-hidden="true"></div>
-  <div class="ring" aria-hidden="true"></div>
+  <div class="blade" aria-hidden="true"></div>
+  <div class="ring" aria-hidden="true"><span class="hud h1">SECTOR 01 · MANGALURU</span><span class="hud h2">STATUS: ONLINE</span></div>
   <h1 class="name huge" aria-label="Aishwarya Baliga B"><span aria-hidden="true">Aishwarya</span></h1>
   <div class="fig"><img src="photo.webp" width="760" height="1061" alt="Portrait of Aishwarya Baliga B"></div>
   <div class="hero-l rv" style="--d:3">
@@ -293,6 +308,7 @@ dialog::backdrop{background:rgba(5,4,5,.8)}
 
 <!-- 04 experience -->
 <section class="scene" id="experience" data-label="Experience">
+  <div class="planet" aria-hidden="true" style="right:-14vw;bottom:-48vw;width:62vw;aspect-ratio:1"></div>
   <div class="glow" style="background:radial-gradient(50% 50% at 85% 15%,rgba(229,35,27,.18),transparent 70%)"></div>
   <div class="inner"><div class="wrap">
     <p class="eyebrow rv">03 / Experience</p>
@@ -303,6 +319,7 @@ dialog::backdrop{background:rgba(5,4,5,.8)}
 
 <!-- 05 toolkit -->
 <section class="scene" id="toolkit" data-label="Toolkit">
+  <div class="planet" aria-hidden="true" style="right:6vw;top:14vh;width:13vw;aspect-ratio:1;opacity:.9"></div>
   <div class="glow" style="background:radial-gradient(45% 50% at 50% 100%,rgba(229,35,27,.2),transparent 70%)"></div>
   <div class="inner"><div class="wrap">
     <p class="eyebrow rv">04 / Toolkit</p>
@@ -454,7 +471,46 @@ dialog::backdrop{background:rgba(5,4,5,.8)}
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const big = matchMedia("(min-width: 900px) and (min-height: 600px)");
   const scenes = [...document.querySelectorAll(".scene")], ids = scenes.map(s => s.id);
-  const beam = $("beam");
+  const cv = $("stars"), g = cv.getContext("2d");
+  let SW = 0, SH = 0, warpAt = 0, raf = 0;
+  const stars = [];
+  const spawn = (s, far) => { s.x = Math.random() * 3.2 - 1.6; s.y = Math.random() * 3.2 - 1.6; s.z = far ? 1 : Math.random() * .95 + .05; s.pz = s.z; s.t = Math.random() * 60; s.red = Math.random() < .12; return s; };
+  for (let i = 0; i < 420; i++) stars.push(spawn({}));
+  const sizeStars = () => { const d = Math.min(2, devicePixelRatio || 1); SW = innerWidth; SH = innerHeight; cv.width = SW * d; cv.height = SH * d; g.setTransform(d, 0, 0, d, 0, 0); };
+  const drawStars = now => {
+    let w = 0;
+    if (warpAt) { const t = (now - warpAt) / 1150; if (t >= 1) warpAt = 0; else w = Math.sin(Math.PI * Math.min(1, t * 1.15)) ** 2; }
+    const v = reduce ? 0 : .0005 + w * .05, f = Math.max(SW, SH) * .45, ox = SW / 2, oy = SH * .42;
+    g.clearRect(0, 0, SW, SH);
+    g.lineCap = "round";
+    for (const s of stars) {
+      s.pz = s.z; s.z -= v;
+      if (s.z <= .03) { spawn(s, true); continue; }
+      const x = ox + s.x / s.z * f, y = oy + s.y / s.z * f;
+      if (x < -50 || x > SW + 50 || y < -50 || y > SH + 50) { if (v) spawn(s, true); continue; }
+      const near = 1 - s.z, tw = reduce ? 1 : .75 + .25 * Math.sin(now * .002 + s.t);
+      const col = s.red ? "255,110,95" : "240,236,236";
+      if (w > .04) {
+        const px = ox + s.x / s.pz * f, py = oy + s.y / s.pz * f;
+        g.strokeStyle = `rgba(${col},${Math.min(1, .25 + near) * (.5 + w * .5)})`;
+        g.lineWidth = .6 + near * 1.8;
+        g.beginPath(); g.moveTo(px, py); g.lineTo(x, y); g.stroke();
+      } else {
+        g.fillStyle = `rgba(${col},${(.18 + near * .8) * tw})`;
+        const r = .4 + near * 1.5; g.fillRect(x - r / 2, y - r / 2, r, r);
+      }
+    }
+    if (w > .2) { g.fillStyle = `rgba(229,35,27,${(w - .2) * .12})`; g.fillRect(0, 0, SW, SH); }
+  };
+  const loop = now => { drawStars(now); raf = requestAnimationFrame(loop); };
+  const warp = () => { if (!reduce) warpAt = performance.now(); };
+  sizeStars();
+  addEventListener("resize", () => { sizeStars(); if (reduce) drawStars(0); });
+  if (reduce) drawStars(0);
+  else {
+    raf = requestAnimationFrame(loop);
+    document.addEventListener("visibilitychange", () => { cancelAnimationFrame(raf); if (!document.hidden) raf = requestAnimationFrame(loop); });
+  }
   let cur = -1, lock = 0;
   const mark = i => {
     document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + ids[i]));
@@ -467,7 +523,7 @@ dialog::backdrop{background:rgba(5,4,5,.8)}
     if (!big.matches) { cur = i; mark(i); return; }
     scenes.forEach((s, k) => s.classList.toggle("on", k === i));
     const inner = scenes[i].querySelector(".inner"); if (inner) inner.scrollTop = 0;
-    if (sweep && !reduce && cur >= 0) beam.animate([{ opacity: 0, transform: "scaleX(.05)" }, { opacity: 1, transform: "scaleX(1)", offset: .4 }, { opacity: 0, transform: "scaleX(.02)" }], { duration: 950, easing: "ease-in-out" });
+    if (sweep && cur >= 0) warp();
     cur = i; mark(i);
     if (location.hash.slice(1) !== ids[i]) history.replaceState(null, "", "#" + ids[i]);
   };
@@ -511,11 +567,11 @@ dialog::backdrop{background:rgba(5,4,5,.8)}
   });
   setMode();
 
-  // loader: counts to 100 once fonts are in (or after 2.5s), then the beam opens the page
+  // loader: counts to 100 once fonts are in (or after 2.5s), then a hyperspace jump opens the page
   const loader = $("loader"), pct = $("pct"), barI = $("barI");
   const finish = () => {
     loader.classList.add("done");
-    if (!reduce) beam.animate([{ opacity: 0, transform: "scaleX(.02)" }, { opacity: 1, transform: "scaleX(1.2)", offset: .45 }, { opacity: 0, transform: "scaleX(2.5)" }], { duration: 1000, easing: "ease-out" });
+    warp();
     if (big.matches && cur >= 0) { const s = scenes[cur]; s.classList.remove("on"); void s.offsetWidth; s.classList.add("on"); }
     setTimeout(() => loader.remove(), 700);
   };
