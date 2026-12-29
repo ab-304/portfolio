@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a software engineer, with an intro, featured projects, skills, experience timeline and contact section. Dark comic-book look with hot magenta and cyan, halftone dots, speed lines and an illustrated terminal over a night skyline. Also known as a dev portfolio, personal site or resume website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120b1c;--panel:#1c1029;--ink:#f8eefb;--mute:#c4b1d2;--mag:#ff2e88;--mag2:#c2156a;--cy:#2de2e6;--dark:#120b1c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Space Grotesk",system-ui,sans-serif;overflow-x:clip;color-scheme:dark}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,48px)}
+h3{font-size:22px}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dots{background-image:radial-gradient(rgba(18,11,28,.28) 1.3px,transparent 1.8px);background-size:9px 9px}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:rgba(18,11,28,.92);backdrop-filter:blur(6px);border-bottom:2px solid var(--mag)}
+nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{font-family:Bungee,sans-serif;font-size:22px;text-decoration:none;color:var(--ink);text-shadow:3px 2px 0 var(--mag),-2px -1px 0 var(--cy);margin-right:auto}
+nav a:not(.logo){text-decoration:none;color:var(--mute);font-weight:500;padding:10px 4px}
+nav a:not(.logo):hover{color:var(--cy)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto}
+.hi{font-size:20px;color:var(--cy);margin:0 0 8px;font-weight:500}
+.hero h1{font-size:clamp(40px,6.4vw,76px);text-shadow:5px 4px 0 var(--mag),-3px -2px 0 var(--cy)}
+.role{font-size:clamp(20px,2.4vw,26px);font-weight:700;margin:18px 0 12px}
+.role span{background:var(--mag);color:var(--dark);padding:0 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lead{color:var(--mute);max-width:56ch;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font:700 17px "Space Grotesk",sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--dark);box-shadow:5px 5px 0 var(--mag);transition:transform .15s,box-shadow .15s;cursor:pointer}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--mag)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:5px 5px 0 var(--cy)}
+.btn.alt:hover{box-shadow:7px 7px 0 var(--cy)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.social{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px}
+.social a{color:var(--mute);font-weight:500;padding:10px 0}
+.social a:hover{color:var(--cy)}
+.art{width:100%;height:auto;display:block}
+.note{max-width:1240px;margin:28px auto 0;font-size:14px;color:var(--mute)}
+
+/* projects */
+.work{background:var(--mag);color:var(--dark)}
+.work h2{color:var(--dark)}
+.sub{max-width:60ch;margin:12px 0 36px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);color:var(--ink);box-shadow:8px 8px 0 var(--dark);display:flex;flex-direction:column}
+.cover{height:150px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:16px 18px}
+.cover b{font:400 clamp(26px,3vw,34px)/1 Bungee,sans-serif;color:var(--dark);position:relative}
+.cover i{position:absolute;inset:0;background-image:radial-gradient(rgba(18,11,28,.32) 1.4px,transparent 2px);background-size:9px 9px;-webkit-mask-image:linear-gradient(120deg,transparent 20%,#000 90%);mask-image:linear-gradient(120deg,transparent 20%,#000 90%)}
+.cover s{position:absolute;right:-30px;top:-40px;width:170px;height:170px;border-radius:50%;border:16px solid rgba(18,11,28,.18)}
+.body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.body p{margin:0;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.tags li{font:500 14px "JetBrains Mono",monospace;padding:3px 10px;border:1.5px solid var(--cy);color:var(--cy)}
+.links{display:flex;gap:18px;margin-top:auto}
+.links a{font-weight:700;padding:8px 0;text-decoration-color:var(--mag);text-decoration-thickness:2px;text-underline-offset:4px}
+.links a:hover{color:var(--cy)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.about p{color:var(--mute);max-width:62ch}
+.facts{display:grid;gap:18px;align-content:start}
+.fact{border-left:4px solid var(--cy);padding:4px 0 4px 18px}
+.fact b{display:block;font:400 26px/1.15 Bungee,sans-serif}
+.fact span{color:var(--mute);font-size:15px}
+
+/* skills */
+.skills{background:var(--panel)}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px;margin-top:32px}
+.sk h3{color:var(--cy);margin-bottom:14px}
+.sk .tags li{color:var(--ink);border-color:var(--mag);font-size:15px;padding:6px 12px}
+
+/* experience */
+.tl{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;padding:24px 0;border-top:2px solid #3a2550}
+.tl li:last-child{border-bottom:2px solid #3a2550}
+.when{font:500 15px "JetBrains Mono",monospace;color:var(--cy);padding-top:4px}
+.tl h3{font-size:22px}
+.tl .org{color:var(--mag);font-weight:700;margin:4px 0 8px}
+.tl p{margin:0;color:var(--mute);max-width:64ch}
+
+/* contact */
+.contact{background:var(--cy);color:var(--dark)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact h2{font-size:clamp(36px,6vw,64px)}
+.contact p{font-size:18px;max-width:50ch}
+.mail{background:var(--dark);color:var(--ink);padding:24px;box-shadow:8px 8px 0 var(--mag)}
+.mail code{display:block;font:500 clamp(17px,2.2vw,22px) "JetBrains Mono",monospace;overflow-wrap:anywhere;margin-bottom:16px}
+.mail .btns .btn{box-shadow:5px 5px 0 var(--cy)}
+#copied{color:var(--cy);font-size:15px;min-height:1.4em;margin:12px 0 0}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+
+@media(max-width:520px){nav{gap:4px 12px}nav a:not(.logo){font-size:15px;padding:10px 2px}}
+@media(max-width:820px){
+  .hero,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .tl li{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}#cursor{animation:none!important}}
+@keyframes blink{50%{opacity:0}}
+#cursor{animation:blink 1s steps(1) infinite}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a class="logo" href="#top">AR</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="band">
+  <div class="hero">
+    <div>
+      <p class="hi">Hi, I'm</p>
+      <h1>Alex Rivera</h1>
+      <p class="role"><span>Software engineer</span> building fast, friendly web apps</p>
+      <p class="lead">I like turning messy problems into clean interfaces and reliable systems. Mostly TypeScript and Python, with a soft spot for developer tools, data viz and anything that makes people's day a little easier.</p>
+      <div class="btns">
+        <a class="btn" href="#work">See my work</a>
+        <a class="btn alt" href="#contact">Get in touch</a>
+      </div>
+      <div class="social">
+        <a href="https://github.com/">GitHub</a>
+        <a href="https://www.linkedin.com/">LinkedIn</a>
+        <a href="#contact">Resume</a>
+      </div>
+    </div>
+
+    <svg class="art" viewBox="0 0 600 580" role="img" aria-label="Comic-style illustration of a code terminal floating over a night city skyline, with halftone dots and speed lines">
+      <defs>
+        <pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.3" fill="#a80f5a"/></pattern>
+        <pattern id="htc" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#2de2e6"/></pattern>
+        <pattern id="win" width="16" height="20" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="6" height="8" fill="#2de2e6" opacity=".75"/></pattern>
+        <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+        <mask id="fm"><rect width="600" height="580" fill="url(#fade)"/></mask>
+        <clipPath id="panel"><polygon points="18,8 592,0 584,572 0,580"/></clipPath>
+        <clipPath id="moon"><circle cx="440" cy="150" r="96"/></clipPath>
+      </defs>
+      <g clip-path="url(#panel)">
+        <rect width="600" height="580" fill="#ff2e88"/>
+        <rect width="600" height="580" fill="url(#ht)" mask="url(#fm)"/>
+        <g id="speed" stroke="#fff" stroke-linecap="round"></g>
+        <circle cx="440" cy="150" r="96" fill="#ffd3e7"/>
+        <g clip-path="url(#moon)"><circle cx="400" cy="190" r="96" fill="url(#ht)" opacity=".55"/><circle cx="470" cy="118" r="26" fill="#fff" opacity=".6"/></g>
+        <!-- far skyline -->
+        <g fill="#d41f72">
+          <rect x="0" y="360" width="70" height="220"/><rect x="62" y="320" width="54" height="260"/><rect x="110" y="380" width="80" height="200"/>
+          <rect x="300" y="340" width="60" height="240"/><rect x="352" y="300" width="46" height="280"/><rect x="392" y="370" width="90" height="210"/><rect x="476" y="330" width="60" height="250"/><rect x="530" y="390" width="70" height="190"/>
+        </g>
+        <!-- mid skyline -->
+        <g fill="#6c1550">
+          <rect x="-4" y="430" width="96" height="150"/><rect x="84" y="400" width="62" height="180"/><polygon points="146,580 146,420 176,390 206,420 206,580"/>
+          <rect x="410" y="420" width="70" height="160"/><rect x="474" y="392" width="56" height="188"/><rect x="524" y="440" width="80" height="140"/>
+        </g>
+        <!-- near skyline -->
+        <g>
+          <rect x="0" y="480" width="150" height="100" fill="#1c1029"/><rect x="0" y="480" width="150" height="100" fill="url(#win)"/>
+          <rect x="128" y="455" width="80" height="125" fill="#1c1029"/><rect x="128" y="455" width="80" height="125" fill="url(#win)"/>
+          <rect x="380" y="470" width="110" height="110" fill="#1c1029"/><rect x="380" y="470" width="110" height="110" fill="url(#win)"/>
+          <rect x="482" y="430" width="120" height="150" fill="#1c1029"/><rect x="482" y="430" width="120" height="150" fill="url(#win)"/>
+          <rect x="482" y="430" width="120" height="6" fill="#ff2e88" opacity=".7"/><rect x="128" y="455" width="80" height="5" fill="#ff2e88" opacity=".7"/>
+        </g>
+        <!-- terminal -->
+        <g transform="rotate(-6 300 300)">
+          <polygon points="98,420 440,420 470,470 128,470" fill="#120b1c" opacity=".35"/>
+          <rect x="108" y="196" width="340" height="226" rx="10" fill="#2de2e6"/>
+          <rect x="96" y="186" width="340" height="226" rx="10" fill="#120b1c" stroke="#f8eefb" stroke-width="4"/>
+          <rect x="140" y="300" width="290" height="100" fill="url(#htc)" opacity=".18"/>
+          <path d="M98 196 Q98 188 106 188 L434 188 L434 218 L98 218 Z" fill="#f8eefb"/>
+          <circle cx="118" cy="203" r="6" fill="#ff2e88"/><circle cx="138" cy="203" r="6" fill="#2de2e6"/><circle cx="158" cy="203" r="6" fill="#1c1029"/>
+          <g font-family="'JetBrains Mono',monospace" font-size="17" fill="#f8eefb">
+            <text x="118" y="250"><tspan fill="#2de2e6">$</tspan> whoami</text>
+            <text x="118" y="276" fill="#ffd3e7">builder of useful things</text>
+            <text x="118" y="312"><tspan fill="#2de2e6">$</tspan> git push origin main</text>
+            <text x="118" y="338" fill="#ff7ab5">✓ build passed</text>
+            <text x="118" y="364" fill="#ff7ab5">✓ deployed</text>
+            <text x="118" y="398"><tspan fill="#2de2e6">$</tspan></text>
+          </g>
+          <rect id="cursor" x="138" y="384" width="11" height="18" fill="#2de2e6"/>
+          <!-- glitch slices -->
+          <rect x="70" y="288" width="60" height="5" fill="#2de2e6"/><rect x="400" y="348" width="70" height="4" fill="#ff2e88"/><rect x="330" y="226" width="80" height="3" fill="#fff"/>
+        </g>
+        <!-- burst -->
+        <g transform="translate(108 108) rotate(-10)">
+          <polygon points="0,-74 16,-36 54,-58 40,-18 82,-12 44,8 66,44 24,32 16,76 -4,38 -36,66 -30,24 -74,22 -38,-2 -66,-38 -24,-30 -26,-72" fill="#120b1c" transform="translate(7 7)"/>
+          <polygon points="0,-74 16,-36 54,-58 40,-18 82,-12 44,8 66,44 24,32 16,76 -4,38 -36,66 -30,24 -74,22 -38,-2 -66,-38 -24,-30 -26,-72" fill="#2de2e6" stroke="#120b1c" stroke-width="4"/>
+          <text x="2" y="12" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="34" fill="#120b1c">&lt;/&gt;</text>
+        </g>
+      </g>
+      <polygon points="18,8 592,0 584,572 0,580" fill="none" stroke="#f8eefb" stroke-width="5"/>
+    </svg>
+  </div>
+  <p class="note">Sample content: name, projects and experience are placeholders until you send your real details.</p>
+</section>
+
+<section class="band work dots" id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <p class="sub">A few things I've designed, built and shipped, from side projects to production apps.</p>
+    <div class="grid" id="projects"></div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <p>I'm a software engineer who enjoys the whole path from idea to deploy: sketching the interface, modelling the data, writing the API and making it fast. I care about readable code, accessible UI and tests that actually catch things.</p>
+      <p>Outside of work I tinker with generative art, contribute to open source when I can, and keep a running list of tiny tools I want to build.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>Full-stack</b><span>Frontend to database</span></div>
+      <div class="fact"><b>Open to work</b><span>Full-time and internships</span></div>
+      <div class="fact"><b>Currently learning</b><span>Rust and WebGPU</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band skills">
+  <div class="wrap">
+    <h2>Toolkit</h2>
+    <div class="sk" id="skills"></div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="tl" id="timeline"></ol>
+  </div>
+</section>
+
+<section class="band contact dots" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's build something</h2>
+      <p>Have a role, a project or just want to talk code? My inbox is open and I usually reply within a day.</p>
+    </div>
+    <div class="mail">
+      <code id="email">hello@example.com</code>
+      <div class="btns">
+        <button class="btn" id="copy" type="button">Copy email</button>
+        <a class="btn alt" href="mailto:hello@example.com">Open mail app</a>
+      </div>
+      <p id="copied" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© <span id="yr">2026</span> Alex Rivera</span>
+  <span>Built by hand with HTML and CSS</span>
+</footer>
+
+<script>
+{
+  const projects = [
+    {name:"Pulseboard", color:"#2de2e6", desc:"Real-time dashboard that streams app metrics over WebSockets and flags anomalies before users notice.", tags:["React","Node.js","WebSockets","Postgres"], code:"https://github.com/", demo:"#"},
+    {name:"Inkwell", color:"#ffd3e7", desc:"Markdown notes app with offline sync, full-text search and a keyboard-first editor.", tags:["TypeScript","IndexedDB","PWA"], code:"https://github.com/", demo:"#"},
+    {name:"Routewise", color:"#ff7ab5", desc:"Command-line tool that profiles slow API routes and suggests caching and query fixes.", tags:["Python","FastAPI","Redis"], code:"https://github.com/", demo:"#"},
+    {name:"Halftone", color:"#f8eefb", desc:"Browser toy that turns any photo into a comic-style halftone print you can export.", tags:["Canvas","WebGL","Vite"], code:"https://github.com/", demo:"#"}
+  ];
+  const skills = [
+    {group:"Languages", items:["TypeScript","JavaScript","Python","SQL","Java"]},
+    {group:"Frontend", items:["React","Next.js","HTML & CSS","Tailwind","Accessibility"]},
+    {group:"Backend & data", items:["Node.js","FastAPI","PostgreSQL","Redis","REST & GraphQL"]},
+    {group:"Tools", items:["Git & GitHub","Docker","CI/CD","Linux","Figma"]}
+  ];
+  const timeline = [
+    {when:"2025 – now", role:"Software Engineer", org:"Company name", desc:"Build and maintain customer-facing features across a React frontend and Node services; lead the move to typed APIs."},
+    {when:"2024", role:"Software Engineering Intern", org:"Company name", desc:"Shipped an internal analytics tool used by the support team and cut page load time on the main dashboard."},
+    {when:"2020 – 2024", role:"B.Tech / B.S. in Computer Science", org:"University name", desc:"Coursework in algorithms, databases, distributed systems and HCI. Led the coding club's hackathon team."}
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const tags = list => `<ul class="tags">${list.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+
+  document.getElementById("projects").innerHTML = projects.map(p => `
+    <article class="card">
+      <div class="cover" style="background:${esc(p.color)}"><i></i><s></s><b>${esc(p.name)}</b></div>
+      <div class="body">
+        <p>${esc(p.desc)}</p>
+        ${tags(p.tags)}
+        <div class="links"><a href="${esc(p.code)}">Code</a><a href="${esc(p.demo)}">Live demo</a></div>
+      </div>
+    </article>`).join("");
+
+  document.getElementById("skills").innerHTML = skills.map(s => `<div><h3>${esc(s.group)}</h3>${tags(s.items)}</div>`).join("");
+
+  document.getElementById("timeline").innerHTML = timeline.map(t => `
+    <li><div class="when">${esc(t.when)}</div>
+      <div><h3>${esc(t.role)}</h3><p class="org">${esc(t.org)}</p><p>${esc(t.desc)}</p></div></li>`).join("");
+
+  const speed = document.getElementById("speed");
+  let lines = "";
+  for (let i = 0; i < 22; i++) {
+    const a = (i / 22) * Math.PI * 2 + 0.12, r1 = 120 + (i % 3) * 18, r2 = 520;
+    const x1 = 440 + Math.cos(a) * r1, y1 = 150 + Math.sin(a) * r1, x2 = 440 + Math.cos(a) * r2, y2 = 150 + Math.sin(a) * r2;
+    lines += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke-width="${i % 2 ? 1.5 : 3}" opacity="${i % 2 ? .35 : .55}"/>`;
+  }
+  speed.innerHTML = lines;
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  const out = document.getElementById("copied");
+  document.getElementById("copy").addEventListener("click", async () => {
+    const email = document.getElementById("email").textContent;
+    try { await navigator.clipboard.writeText(email); out.textContent = "Copied " + email; }
+    catch { out.textContent = "Couldn't copy: select the address above instead."; }
+  });
+}
+</script>
+</body>
+</html>
